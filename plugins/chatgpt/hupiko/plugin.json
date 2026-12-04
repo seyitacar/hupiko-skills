@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hupiko",
+  "version": "0.1.0",
+  "description": "Trendyol, Hepsiburada ve WooCommerce mağazanızın satış, stok, kâr, iade, hakediş ve sipariş bilgilerini Hupiko üzerinden yapay zeka asistanınıza getirir; hazır rapor becerileriyle birlikte.",
+  "author": {
+    "name": "Hupiko",
+    "url": "https://hupiko.com"
+  },
+  "homepage": "https://hupiko.com",
+  "repository": "https://github.com/seyitacar/hupiko-skills",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Hupiko",
+        "shortDescription": "Mağaza raporları ve stok uyarıları Hupiko verisiyle",
+        "longDescription": "Trendyol, Hepsiburada ve WooCommerce mağazanızın satış, stok, kâr, iade, hakediş ve sipariş bilgilerini Hupiko üzerinden yapay zeka asistanınıza getirir; hazır rapor becerileriyle birlikte.",
+        "developerName": "Hupiko",
+        "websiteURL": "https://hupiko.com",
+        "supportURL": "https://hupiko.com/iletisim",
+        "privacyPolicyURL": "https://hupiko.com/yasal/gizlilik",
+        "termsOfServiceURL": "https://hupiko.com/yasal/kullanim",
+        "brandColor": "#66cc00",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

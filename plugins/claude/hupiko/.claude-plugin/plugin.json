@@ -1,0 +1,17 @@
+{
+  "name": "hupiko",
+  "displayName": "Hupiko",
+  "version": "0.1.0",
+  "description": "Trendyol, Hepsiburada ve WooCommerce mağazanızın satış, stok, kâr, iade, hakediş ve sipariş bilgilerini Hupiko üzerinden yapay zeka asistanınıza getirir; hazır rapor becerileriyle birlikte.",
+  "author": {
+    "name": "Hupiko",
+    "url": "https://hupiko.com"
+  },
+  "homepage": "https://hupiko.com",
+  "repository": "https://github.com/seyitacar/hupiko-skills",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "supportUrl": "https://hupiko.com/iletisim",
+  "privacyPolicyUrl": "https://hupiko.com/yasal/gizlilik",
+  "termsOfServiceUrl": "https://hupiko.com/yasal/kullanim"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "hupiko-skills",
+  "description": "Hupiko eklentisi: mağaza raporları ve stok uyarıları için yapay zeka becerileri",
+  "owner": {
+    "name": "Hupiko",
+    "url": "https://hupiko.com"
+  },
+  "plugins": [
+    {
+      "name": "hupiko",
+      "source": "./plugins/claude/hupiko",
+      "description": "Trendyol, Hepsiburada ve WooCommerce mağazanızın satış, stok, kâr, iade, hakediş ve sipariş bilgilerini Hupiko üzerinden yapay zeka asistanınıza getirir; hazır rapor becerileriyle birlikte."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+# Hupiko Becerileri
+
+Hupiko eklentisinin herkese açık deposu. Eklenti, Trendyol, Hepsiburada ve WooCommerce mağazanızı Hupiko üzerinden yapay zeka asistanınıza bağlar ve satış, stok, kâr, iade, hakediş ve sipariş soruları için hazır beceriler getirir. Beceriler yalnız okur; fiyat, stok ya da sipariş değiştirmez.
+
+Eklentiyi kullanmak için bir Hupiko hesabı gerekir.
+
+## Claude'da kurulum
+
+claude.ai ya da Claude masaüstü uygulamasında:
+
+1. **Customize > Plugins** sayfasını açın (https://claude.ai/customize/plugins).
+2. **Add > Add marketplace** seçin ve `seyitacar/hupiko-skills` yazın.
+3. Listede Hupiko eklentisini açıp **Add** seçin.
+4. Eklentinin **Connectors** bölümünde Hupiko bağlantısını bağlayın, Hupiko hesabınızla giriş yapıp izin verin.
+
+Claude Code'da:
+
+```
+/plugin marketplace add seyitacar/hupiko-skills
+/plugin install hupiko@hupiko-skills
+```
+
+Kabuktan tek komutla: `claude plugin install hupiko --marketplace seyitacar/hupiko-skills`
+
+## ChatGPT'de kurulum
+
+ChatGPT eklenti dizini başvurusu hazırlanıyor; eklenti dizinde yayınlanınca kurulum adımları buraya eklenir. ChatGPT paketi `plugins/chatgpt/hupiko` klasöründedir. Codex kullanıyorsanız depoyu pazar olarak ekleyebilirsiniz:
+
+```
+codex plugin marketplace add seyitacar/hupiko-skills
+```
+
+## Bağlantı adresi
+
+Eklenti Hupiko bağlantısını (MCP sunucusu) kendisi tanımlar: `https://app.hupiko.com/mcp`. Bağlantıyı istediğiniz an Hupiko'da Ayarlar > Yapay Zeka bölümünden kaldırabilirsiniz.
+
+## Destek ve gizlilik
+
+- Yardım merkezi: https://hupiko.com/yardim
+- İletişim: https://hupiko.com/iletisim
+- Gizlilik Politikası: https://hupiko.com/yasal/gizlilik
+- Kullanım Koşulları: https://hupiko.com/yasal/kullanim
+
+## Depo yapısı
+
+- `.claude-plugin/marketplace.json`: Claude eklenti pazarı
+- `.agents/plugins/marketplace.json`: ChatGPT ve Codex eklenti pazarı
+- `plugins/claude/hupiko`: Claude eklentisi
+- `plugins/chatgpt/hupiko`: ChatGPT eklentisi
+
+Bu depodaki dosyalar Hupiko panelinin kaynağından otomatik üretilir; değişiklik önerileri için iletişim sayfasını kullanın.
+
+## Lisans
+
+MIT. Ayrıntı: `LICENSE`.
+
+## Eklenti hakkında
+
+Trendyol, Hepsiburada ve WooCommerce mağazanızı Hupiko üzerinden yapay zeka asistanınıza bağlar. Eklenti iki parçadan oluşur: Hupiko bağlantısı (MCP sunucusu) ve bu bağlantının araçlarını hazır iş akışlarına çeviren beceriler. Satış raporu, stok uyarısı, kâr, iade, hakediş ve sipariş sorularınızı sohbetten sorarsınız.
+
+### Kullanım
+
+1. Eklentiyi kurun. Claude Code'da tek adım: `/plugin install hupiko --marketplace seyitacar/hupiko-skills`. claude.ai ve diğer uygulamalar için kurulum adımları beceri deposunun README dosyasında: https://github.com/seyitacar/hupiko-skills
+2. Eklenti sayfasındaki Hupiko bağlantısını ekleyin ve Hupiko hesabınızla giriş yapıp izin verin.
+3. Sorunuzu kendi cümlenizle yazın; uygun beceri otomatik devreye girer.
+
+Örnek sorular:
+
+- "Bugün ne yapmalıyım?"
+- "Geçen haftanın satış raporunu çıkar."
+- "Hangi ürünlerin stoğu bitiyor?"
+- "Zarar ettiğim ürünler hangileri?"
+- "Bu hafta ne kadar ödeme alacağım?"
+
+### Beceriler
+
+| Beceri | Ne yapar |
+|---|---|
+| `hupiko-asistan` | Soruyu doğru beceriye yönlendirir, genel durum özeti verir |
+| `gunluk-acilis-turu` | Yapılacaklar, gönderilecek siparişler, müşteri soruları, tükenen ürünler, dünün cirosu |
+| `haftalik-satis-raporu` | Haftalık ciro, platformlar, çok satanlar, iadeler |
+| `aylik-kapanis-raporu` | Aylık ciro, kârı en düşük ürünler, hakediş durumu |
+| `stok-uyari-turu` | Tükenen ve azalan ürünler, çok satanlarla kesişim |
+| `kar-dusen-urunler` | En az kâr eden ya da zarar eden ürünler |
+| `iade-analizi` | İade oranı en yüksek ürünler, 30 ve 90 gün karşılaştırması |
+| `platform-karsilastirmasi` | Trendyol, Hepsiburada ve WooCommerce yan yana |
+| `hakedis-takvimi` | Sıradaki ödemeler, geciken ödeme, son 30 günde ödenen |
+| `siparis-sorgulama` | Sipariş numarası, takip numarası ya da alıcı adıyla sipariş durumu |
+| `yukselen-dusen-urunler` | Satışı en çok artan ve azalan ürünler |
+
+Beceriler yalnız okur; fiyat, stok ya da sipariş değiştirmez. Değişiklikleri Hupiko panelinden yaparsınız.
+
+### Veri
+
+Beceriler kendi başına veri göndermez ve saklamaz. Asistan, sizin izin verdiğiniz Hupiko bağlantısı üzerinden yalnız Hupiko hesabınızda görme yetkiniz olan özet verileri okur: satış ve ciro toplamları, ürün adı ve stok kodu, stok, iade ve kâr sayıları, hakediş tutarları, sipariş durumu ve alıcı adı. Alıcının telefonu, adresi, e-postası ve kimlik numarası, müşteri sorusu ve yorum metinleri gönderilmez. Bağlantıyı istediğiniz an Hupiko'da Ayarlar > Yapay Zeka bölümünden kaldırabilirsiniz. Ayrıntı: Hupiko Gizlilik Politikası, "Yapay zeka bağlantısı" bölümü.

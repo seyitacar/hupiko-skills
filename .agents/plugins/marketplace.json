@@ -1,0 +1,20 @@
+{
+  "name": "hupiko-skills",
+  "interface": {
+    "displayName": "Hupiko Becerileri"
+  },
+  "plugins": [
+    {
+      "name": "hupiko",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chatgpt/hupiko"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
