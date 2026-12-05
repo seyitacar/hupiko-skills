@@ -22,7 +22,7 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | Tek bir siparişin durumu | `siparis-sorgulama` |
 | Satışı artan ya da düşen ürünler | `yukselen-dusen-urunler` |
 
-Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod ya da stok kodu), sonra ilgili beceriye geç.
+Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod ya da stok kodu); ürünün tüm bilgisi (kodlar, fiyat, stok, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
 
 ## Genel durum özeti
 
@@ -41,7 +41,8 @@ Satıcı "mağazam nasıl" gibi genel bir soru sorduysa şu araçları çağır 
 - Ciro, sipariş, ortalama sepet: `sales.revenue`. Platform kırılımı: `sales.by_platform`.
 - Çok satan ürünler: `sales.top_products` (adede ya da ciroya göre).
 - İade: `returns.top_products`. Kâr: `profit.worst_products`.
-- Stok: `stock.low`, `stock.out`. Ürün arama: `products.find`.
+- Stok: `stock.low`, `stock.out`. Ürün arama: `products.find`; tek ürünün tüm bilgisi: `products.detail`.
+- Katalog sağlığı ve platform tutarsızlıkları (stok, fiyat, KDV, platformda olmayan ürün, içerik, ürün adı, özellik): önce `catalog.health` (tür başına sayı + katalog işleri), ürünler için `catalog.mismatches` (`tab` ile tür). Bu araçlar yalnız okur; düzeltme panelde Platform Tutarsızlıkları sayfasından yapılır.
 - Sipariş: `orders.find` (tek tanımlayıcı), `orders.status_counts`.
 - Hakediş: `payouts.schedule` (platform başına ayrı çağrı).
 - Müşteri soruları: `questions.pending`. Yapılacaklar: `todos.summary`.
