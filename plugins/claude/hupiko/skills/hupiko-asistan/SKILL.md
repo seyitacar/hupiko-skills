@@ -43,6 +43,7 @@ Satıcı "mağazam nasıl" gibi genel bir soru sorduysa şu araçları çağır 
 - İade: `returns.top_products`. Kâr: `profit.worst_products`.
 - Stok: `stock.low`, `stock.out`. Ürün arama: `products.find`; tek ürünün tüm bilgisi: `products.detail`.
 - Katalog sağlığı ve platform tutarsızlıkları (stok, fiyat, KDV, platformda olmayan ürün, içerik, ürün adı, özellik): önce `catalog.health` (tür başına sayı + katalog işleri), ürünler için `catalog.mismatches` (`tab` ile tür). Bu araçlar yalnız okur; düzeltme panelde Platform Tutarsızlıkları sayfasından yapılır.
+- Platforma gönderilen ürünün sonucu ("gönderdiğim ürün ne oldu", "Trendyol onayladı mı"): `listings.status` (stok kodu, isteğe bağlı platform). Durumu aracın söylediği adla aktar; "Gönderildi" ya da "Gönderiliyor" ürünün platformda satışta olduğu anlamına gelmez, satışta olan ürün "Yayında" görünür. Ret varsa nedeni ve satıcı paneli bağlantısını ver. Bu araç yalnız okur; gönderim panelden yapılır.
 - Sipariş: `orders.find` (tek tanımlayıcı), `orders.status_counts`.
 - Hakediş: `payouts.schedule` (platform başına ayrı çağrı).
 - Müşteri soruları: `questions.pending`. Yapılacaklar: `todos.summary`.
