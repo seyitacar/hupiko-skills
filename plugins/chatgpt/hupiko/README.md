@@ -33,9 +33,13 @@ Trendyol, Hepsiburada ve WooCommerce mağazanızı Hupiko üzerinden yapay zeka 
 | `yukselen-dusen-urunler` | Satışı en çok artan ve azalan ürünler |
 | `urun-bilgisi-duzenleme` | Tek ürünün adını, açıklamasını ya da özelliklerini değiştirir (bağlantıda "Değişiklik yapsın" izniyle) |
 | `kategori-marka-esleme` | Eşlenmemiş kategori ve markalar, platformdaki adaylar, onayınızla eşleme |
+| `yeni-urun-ekleme` | Hupiko'da yeni ürün (gerekirse renk / beden üyeleriyle) oluşturur; platforma göndermez (bağlantıda "Değişiklik yapsın" izniyle) |
+| `platformda-listeleme` | Ürün bir platformda listelenmeye hazır mı, eksiği ne; onayınızla Trendyol, Hepsiburada ya da WooCommerce'te listeleme için gönderir (gönderim bağlantıda "Değişiklik yapsın" izniyle) |
 
-`urun-bilgisi-duzenleme` ve `kategori-marka-esleme` dışındaki beceriler yalnız okur; fiyat, stok ya da sipariş değiştirmez. Ürün bilgisi değişikliği yalnız bağlantıyı kurarken "Değişiklik yapsın" izni verdiyseniz yapılır ve Hupiko İşlem Günlüğü'nde görünür; diğer değişiklikleri Hupiko panelinden yaparsınız.
+`urun-bilgisi-duzenleme`, `kategori-marka-esleme`, `yeni-urun-ekleme` ve `platformda-listeleme` dışındaki beceriler yalnız okur; fiyat, stok ya da sipariş değiştirmez. Ürün bilgisi değişikliği yalnız bağlantıyı kurarken "Değişiklik yapsın" izni verdiyseniz yapılır ve Hupiko İşlem Günlüğü'nde görünür; diğer değişiklikleri Hupiko panelinden yaparsınız.
 İstisna: `kategori-marka-esleme` becerisi, bağlantıda "Değişiklik yapsın" izni varsa sohbette onayladığınız kategori ya da marka eşlemesini kaydeder; var olan eşlemeyi değiştirmez, kaldırmaz.
+İstisna: `yeni-urun-ekleme` becerisi, bağlantıda "Değişiklik yapsın" izni varsa sohbette onayladığınız tek ürünü Hupiko'da oluşturur; ürün hiçbir platforma gönderilmez, var olan ürünler değişmez.
+İstisna: `platformda-listeleme` becerisi, bağlantıda "Değişiklik yapsın" izni varsa sohbette onayladığınız tek ürünü tek platformda listeleme için gönderir (panelin Platformda Listele butonuyla aynı kurallar); gönderim Hupiko'da İşlem Günlüğü'nde görünür.
 İstisna: siz açıkça isterseniz `hupiko-asistan` Platform Tutarsızlıkları'ndaki bir satırı paneldeki aksiyonla giderir (Hupiko değerini gönder, platformdakini al, platforma özel bırak, yeniden gönder, yoksay). Bunun için bağlantıda "Değişiklik yapsın" izni gerekir ve her değişiklik Hupiko'da İşlem Günlüğü'nde görünür.
 
 ## Veri
