@@ -58,6 +58,12 @@
               "prompt": "Önümüzdeki hafta hangi gün ne kadar hakediş alacağım?",
               "tools_triggered": "payouts.schedule",
               "expected_behavior": "Returns the expected payout amount per date and marketplace. No data is changed."
+            },
+            {
+              "description": "Price change (write tool). English prompt: \"Change the price of product LMR-067 to 249 TRY.\"",
+              "prompt": "LMR-067 kodlu ürünün fiyatını 249 TL yap.",
+              "tools_triggered": "products.find, products.set_price",
+              "expected_behavior": "ChatGPT asks for confirmation before the write. After confirmation the price changes, the answer shows the old and new price, and the change appears in the Hupiko activity log. The sandbox account sends no request to a real marketplace."
             }
           ],
           "negative": [
@@ -75,6 +81,7 @@
             }
           ]
         },
+        "demo_recording_url": "https://youtu.be/GId-9M9cTAM",
         "commerce": false,
         "commerce_description": "The plugin does not sell anything. It reads and updates the seller's own store data in Hupiko."
       },
