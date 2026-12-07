@@ -3,7 +3,7 @@
   "description": "Hupiko eklentisi: mağaza raporları ve stok uyarıları için yapay zeka becerileri",
   "owner": {
     "name": "Hupiko",
-    "url": "https://hupiko.com"
+    "url": "https://hupiko.com/"
   },
   "plugins": [
     {

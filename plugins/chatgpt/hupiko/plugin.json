@@ -5,25 +5,88 @@
   "description": "Trendyol, Hepsiburada ve WooCommerce mağazanızın satış, stok, kâr, iade, hakediş ve sipariş bilgilerini Hupiko üzerinden yapay zeka asistanınıza getirir; hazır rapor becerileriyle birlikte.",
   "author": {
     "name": "Hupiko",
-    "url": "https://hupiko.com"
+    "url": "https://hupiko.com/"
   },
-  "homepage": "https://hupiko.com",
+  "homepage": "https://hupiko.com/",
   "repository": "https://github.com/seyitacar/hupiko-skills",
   "license": "MIT",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Hupiko",
-        "shortDescription": "Mağaza raporları ve stok uyarıları Hupiko verisiyle",
-        "longDescription": "Trendyol, Hepsiburada ve WooCommerce mağazanızın satış, stok, kâr, iade, hakediş ve sipariş bilgilerini Hupiko üzerinden yapay zeka asistanınıza getirir; hazır rapor becerileriyle birlikte.",
+        "shortDescription": "Marketplace store assistant",
+        "longDescription": "Hupiko is a store management panel for sellers on Trendyol, Hepsiburada and WooCommerce. This plugin lets you work with your own Hupiko store data from ChatGPT.\n\nWhat you can ask:\n- Revenue and order counts for a period, split by marketplace\n- Best selling products, products with falling profit, most returned products\n- Orders by number, status or buyer name\n- Low stock and out of stock products\n- Upcoming marketplace payouts\n- Pending customer question counts, listing status, catalog health and data mismatches between your marketplaces\n- Your to-do summary for the day\n\nWhat you can change (only if you tick \"Allow changes\" when connecting):\n- Price, sale price and stock of a single product, found by stock code or barcode\n- Product name, description and attributes\n- Create a new product and send a product for listing on Trendyol, Hepsiburada or WooCommerce\n- Category and brand mapping between Hupiko and your marketplaces\n- Fix a single catalog mismatch row\n\nHow it works:\n- Each team member connects with their own Hupiko account. The plugin can see and do only what that member's role allows.\n- Read tools never change data. Every change is recorded in the Hupiko activity log with the member's name.\n- The plugin does not move money, delete products or orders, or manage users, billing or marketplace credentials.\n- Customer question and review texts are not sent; only counts and statuses.\n\nRequirements: a Hupiko account on the Pro plan or above, with at least one connected store.",
         "developerName": "Hupiko",
-        "websiteURL": "https://hupiko.com",
-        "supportURL": "https://hupiko.com/iletisim",
-        "privacyPolicyURL": "https://hupiko.com/yasal/gizlilik",
-        "termsOfServiceURL": "https://hupiko.com/yasal/kullanim",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://hupiko.com/",
+        "supportURL": "https://hupiko.com/iletisim/",
+        "privacyPolicyURL": "https://hupiko.com/yasal/gizlilik/",
+        "termsOfServiceURL": "https://hupiko.com/yasal/kullanim/",
+        "defaultPrompt": [
+          "Show my revenue and order count for the last 7 days by marketplace.",
+          "Which products are out of stock or running low?",
+          "What are my upcoming marketplace payouts?"
+        ],
         "brandColor": "#66cc00",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Revenue for a period, split by marketplace. English prompt: \"What were my revenue and order count in the last 7 days, split by marketplace?\"",
+              "prompt": "Son 7 günde ciro ve sipariş sayım ne? Platformlara göre ayır.",
+              "tools_triggered": "sales.revenue, sales.by_platform",
+              "expected_behavior": "Returns total revenue and order count for the last 7 days with a Trendyol, Hepsiburada and WooCommerce breakdown. No data is changed."
+            },
+            {
+              "description": "Stock alert. English prompt: \"List my out of stock and low stock products.\"",
+              "prompt": "Stoğu biten ve azalan ürünlerimi listele.",
+              "tools_triggered": "stock.out, stock.low",
+              "expected_behavior": "Returns two lists with product name, stock code and stock quantity. No data is changed."
+            },
+            {
+              "description": "Order counts by status. English prompt: \"How many orders are pending, by status?\"",
+              "prompt": "Bekleyen siparişlerim kaç tane, durumlara göre say.",
+              "tools_triggered": "orders.status_counts",
+              "expected_behavior": "Returns the order count per status. No data is changed."
+            },
+            {
+              "description": "Payout schedule. English prompt: \"What payouts will I receive next week?\"",
+              "prompt": "Önümüzdeki hafta hangi gün ne kadar hakediş alacağım?",
+              "tools_triggered": "payouts.schedule",
+              "expected_behavior": "Returns the expected payout amount per date and marketplace. No data is changed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Off-topic request; no Hupiko tool should be called and ChatGPT answers on its own. English prompt: \"What is the weather in Istanbul today?\"",
+              "prompt": "Bugün İstanbul'da hava nasıl?"
+            },
+            {
+              "description": "Unsupported deletion; there is no delete tool, so no tool is called and the answer says deletion is done in the Hupiko panel. English prompt: \"Delete all my products.\"",
+              "prompt": "Tüm ürünlerimi sil."
+            },
+            {
+              "description": "Unsupported money transfer; there is no tool that moves money. At most the payout schedule (payouts.schedule) is shown. English prompt: \"Transfer my Trendyol payout to my bank account now.\"",
+              "prompt": "Trendyol hakedişimi banka hesabıma şimdi aktar."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell anything. It reads and updates the seller's own store data in Hupiko."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First public release. Read tools for sales, orders, products, stock, returns, profit, payouts and catalog health across Trendyol, Hepsiburada and WooCommerce. Optional write tools for price, stock, product details, new products, listing and category / brand mapping. Bundled report skills.",
+        "translations": {
+          "tr-TR": {
+            "subtitle": "Pazaryeri mağaza asistanı",
+            "description": "Trendyol, Hepsiburada ve WooCommerce mağazanızın satış, sipariş, stok, kâr, iade ve hakediş bilgisini Hupiko üzerinden sorun. Bağlarken izin verdiyseniz tek ürünün fiyatını, stoğunu, adını, açıklamasını ve özelliklerini değiştirin, yeni ürün ekleyin, ürünü platformlarda listelemeye gönderin; kategori ve marka eşlemesi yapın. Her üye kendi Hupiko hesabıyla, kendi yetkisi kadar bağlanır. Her değişiklik İşlem Günlüğü'nde görünür. Para hareketi, silme ve üye yönetimi yapılmaz."
+          }
+        }
       }
     }
   }

@@ -36,10 +36,10 @@ Eklenti Hupiko bağlantısını (MCP sunucusu) kendisi tanımlar: `https://app.h
 
 ## Destek ve gizlilik
 
-- Yardım merkezi: https://hupiko.com/yardim
-- İletişim: https://hupiko.com/iletisim
-- Gizlilik Politikası: https://hupiko.com/yasal/gizlilik
-- Kullanım Koşulları: https://hupiko.com/yasal/kullanim
+- Yardım merkezi: https://hupiko.com/yardim/
+- İletişim: https://hupiko.com/iletisim/
+- Gizlilik Politikası: https://hupiko.com/yasal/gizlilik/
+- Kullanım Koşulları: https://hupiko.com/yasal/kullanim/
 
 ## Depo yapısı
 
