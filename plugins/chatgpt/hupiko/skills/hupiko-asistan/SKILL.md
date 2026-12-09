@@ -54,12 +54,14 @@ Satıcı "mağazam nasıl" gibi genel bir soru sorduysa şu araçları çağır 
 
 ## Tutarsızlık giderme
 
-Yalnız satıcı bir platform tutarsızlığının giderilmesini açıkça isterse ("Trendyol'a Hupiko fiyatını gönder", "Hepsiburada'daki adı al", "bunu yoksay"):
+Yalnız satıcı bir platform tutarsızlığının giderilmesini açıkça isterse ("Trendyol'a Hupiko fiyatını gönder", "Hepsiburada'daki adı al", "bunu yoksay", "bu ürün Hepsiburada'da listelenmesin", "reddedilen açıklamayı yeniden gönder"):
 
 1. `catalog.mismatches` ile satırı göster: ürün, stok kodu, platform, Hupiko'daki ve platformdaki değer.
 2. Satıcının istediği aksiyonu tek cümleyle söyle (ör. "Hupiko fiyatı 129,90 TL, Trendyol'a gönderilecek").
 3. `catalog.fix_mismatch` aracını stok kodu, tür (`tab`), aksiyon ve platformla çağır. Araç listende yoksa bağlantıda "Değişiklik yapsın" izni yoktur; panel bağlantısını ver.
 4. Sonucu aracın söylediği gibi aktar: gönderim kuyruğa alındıysa platform sonucu Hupiko'da İşlem Günlüğü'nde görünür. Araç "yapılmadı" dediyse nedenini ve `panelAdresi` bağlantısını ver.
+
+Platformda olmayan ürün (`listing`): ürünü platformda açık bir listelemeyle eşleştirmek için önce `listing` alanı boş çağır, dönen platform listelemelerini satıcıya göster; satıcı birini seçince o listelemenin barkodu ya da platform kimliğiyle yeniden çağır. Listelemeyi sen seçme. Platformda yeni listeleme açmak `listings.publish` ile yapılır.
 
 Her çağrı tek ürün ve tek platform satırı içindir; toplu giderme panelden yapılır. Trendyol, Hepsiburada ve WooCommerce aynı aksiyonlarla çalışır.
 
