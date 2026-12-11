@@ -88,16 +88,18 @@ Trendyol, Hepsiburada ve WooCommerce mağazanızı Hupiko üzerinden yapay zeka 
 | `hakedis-takvimi` | Sıradaki ödemeler, geciken ödeme, son 30 günde ödenen |
 | `siparis-sorgulama` | Sipariş numarası, takip numarası ya da alıcı adıyla sipariş durumu |
 | `yukselen-dusen-urunler` | Satışı en çok artan ve azalan ürünler |
-| `urun-bilgisi-duzenleme` | Tek ürünün adını, açıklamasını ya da özelliklerini değiştirir (bağlantıda "Değişiklik yapsın" izniyle) |
+| `urun-bilgisi-duzenleme` | Tek ürünün adını, açıklamasını ya da özelliklerini değiştirir; çok ürüne aynı değişikliği (fiyat, stok, marka, KDV, ad...) önizlemeyle gösterip onayınızla Toplu Düzenle olarak yapar (bağlantıda "Değişiklik yapsın" izniyle) |
 | `kategori-marka-esleme` | Eşlenmemiş kategori ve markalar, platformdaki adaylar, onayınızla eşleme |
 | `yeni-urun-ekleme` | Hupiko'da yeni ürün (gerekirse renk / beden üyeleriyle) oluşturur; platforma göndermez (bağlantıda "Değişiklik yapsın" izniyle) |
-| `platformda-listeleme` | Ürün bir platformda listelenmeye hazır mı, eksiği ne; onayınızla Trendyol, Hepsiburada ya da WooCommerce'te listeleme için gönderir (gönderim bağlantıda "Değişiklik yapsın" izniyle) |
+| `platformda-listeleme` | Ürün bir platformda listelenmeye hazır mı, eksiği ne; onayınızla Trendyol, Hepsiburada ya da WooCommerce'te listeleme için gönderir, çok ürünü toplu kontrol edip hazır olanları birlikte gönderir (gönderim bağlantıda "Değişiklik yapsın" izniyle) |
 
 `urun-bilgisi-duzenleme`, `kategori-marka-esleme`, `yeni-urun-ekleme`, `platformda-listeleme`, `kar-dusen-urunler` (fiyat güncelleme) ve `stok-uyari-turu` (stok girişi) dışındaki beceriler yalnız okur; sipariş hiçbir beceriyle değişmez. Ürün bilgisi değişikliği yalnız bağlantıyı kurarken "Değişiklik yapsın" izni verdiyseniz yapılır ve Hupiko İşlem Günlüğü'nde görünür; diğer değişiklikleri Hupiko panelinden yaparsınız.
 İstisna: `kar-dusen-urunler` ve `stok-uyari-turu` becerileri, bağlantıda "Değişiklik yapsın" izni varsa tek ürünün fiyatını, indirimli fiyatını ya da stoğunu değiştirir: önce şu anki değeri gösterir, siz onaylamadan uygulamaz. Fiyat emniyeti uyarısı (0 ₺, maliyetin altı, mevcut fiyattan çok farklı) olan fiyat uygulanmaz, değişikliği Hupiko panelinden onaylarsınız. Değişiklik Fiyat Gönder / Stok Gönder açık platformlara gider ve İşlem Günlüğü'nde görünür.
 İstisna: `kategori-marka-esleme` becerisi, bağlantıda "Değişiklik yapsın" izni varsa sohbette onayladığınız kategori ya da marka eşlemesini kaydeder; var olan eşlemeyi değiştirmez, kaldırmaz.
 İstisna: `yeni-urun-ekleme` becerisi, bağlantıda "Değişiklik yapsın" izni varsa sohbette onayladığınız tek ürünü Hupiko'da oluşturur; ürün hiçbir platforma gönderilmez, var olan ürünler değişmez.
-İstisna: `platformda-listeleme` becerisi, bağlantıda "Değişiklik yapsın" izni varsa sohbette onayladığınız tek ürünü tek platformda listeleme için gönderir (panelin Platformda Listele butonuyla aynı kurallar); gönderim Hupiko'da İşlem Günlüğü'nde görünür.
+İstisna: `platformda-listeleme` becerisi, bağlantıda "Değişiklik yapsın" izni varsa sohbette onayladığınız ürünü platformda listeleme için gönderir (panelin Platformda Listele butonuyla aynı kurallar); gönderim Hupiko'da İşlem Günlüğü'nde görünür.
+
+Toplu işlem: çok ürüne aynı değişiklik ya da çok ürünü birlikte listeleme önce önizlenir (kaç ürün değişecek, örnekler, uyarılar); siz onaylarsanız panelin Toplu Düzenle ve toplu Platformda Listele işiyle aynı kurallarla yapılır. Fiyat uyarısı olan ürünler sohbetten uygulanmaz; toplu düzenleme İşlem Günlüğü'nden 72 saat içinde geri alınabilir.
 İstisna: siz açıkça isterseniz `hupiko-asistan` Platform Tutarsızlıkları'ndaki bir satırı paneldeki aksiyonla giderir (Hupiko değerini gönder, platformdakini al, platforma özel bırak, yeniden gönder, yoksay, mevcut listelemeyle eşleştir, listelenmesin, platforma gönderme). Bunun için bağlantıda "Değişiklik yapsın" izni gerekir ve her değişiklik Hupiko'da İşlem Günlüğü'nde görünür.
 
 ### Veri
