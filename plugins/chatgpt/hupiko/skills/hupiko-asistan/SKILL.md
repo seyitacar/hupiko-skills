@@ -21,10 +21,14 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | Ödemeler, hakediş, geciken ödeme | `hakedis-takvimi` |
 | Tek bir siparişin durumu | `siparis-sorgulama` |
 | Satışı artan ya da düşen ürünler | `yukselen-dusen-urunler` |
+| Ürünün fiyatını ya da indirimli fiyatını değiştirme, indirim hazırlama | `kar-dusen-urunler` (Fiyat güncelleme) |
+| Gelen malı stoğa işleme, sayım farkı, stok değiştirme | `stok-uyari-turu` (Stok girişi) |
 | Ürünün adını, açıklamasını ya da özelliğini değiştirme | `urun-bilgisi-duzenleme` |
 | Kategori ya da marka eşleme, eşlenmemiş kategori / marka | `kategori-marka-esleme` |
 | Hupiko'ya yeni ürün ekleme | `yeni-urun-ekleme` |
 | Ürünü platformda listeleme, listelenmeye hazır mı | `platformda-listeleme` |
+| Hupiko nasıl çalışır, bir ekran / ayar / kural ne işe yarar | Önce `help.search` ile ilgili yardım makalesini bul, `help.article` ile oku ve ondan cevapla |
+| Ürüne marka, barkod ya da Hupiko kategorisi atama | `platformda-listeleme` (eksik tamamlama adımı) |
 
 Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, fiyat, stok, tedarikçi ve tedarikçi kodu, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
 
@@ -76,7 +80,8 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 - **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası. Satılan şeye "ürün" de.
-- **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı fiyat, stok, sipariş ya da başka bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Tek istisna ürün adı, açıklaması ve özellikleri: bunun için `urun-bilgisi-duzenleme` becerisine geç.
+- **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.
+- **İstisna: fiyat ve stok.** Tek ürünün fiyatı ya da indirimli fiyatı için `kar-dusen-urunler` becerisindeki "Fiyat güncelleme" adımına, stoğu için `stok-uyari-turu` becerisindeki "Stok girişi" adımına geç. Önce mevcut değeri oku ve göster, satıcı onaylamadan uygulama; her çağrı tek ürün.
 - **İstisna: eşleme.** `kategori-marka-esleme` becerisi yalnız satıcının sohbette onayladığı kategori ya da marka eşlemesini kaydeder; kuralları o becerinin içindedir.
 - **İstisna: yeni ürün.** Satıcı Hupiko'ya yeni ürün eklenmesini isterse `yeni-urun-ekleme` becerisine geç; kuralları o becerinin içindedir.
 - **İstisna: platformda listeleme.** Satıcı ürünün bir platformda listelenmesini isterse `platformda-listeleme` becerisine geç; kuralları o becerinin içindedir.

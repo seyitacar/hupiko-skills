@@ -1,6 +1,6 @@
 ---
 name: urun-bilgisi-duzenleme
-description: Ürün bilgisi düzenleme. Satıcı "Şu ürünün adını değiştir", "Açıklamasını güncelle", "Açıklamayı daha iyi yaz", "Materyal özelliğini pamuk yap", "Rengini bordo yap" dediğinde kullan. Tek ürünün Hupiko'daki adını, açıklamasını ya da özelliklerini değiştirir; değişiklik platformlara Hupiko'nun gönderim kurallarıyla gider ve Hupiko İşlem Günlüğü'nde görünür.
+description: Ürün bilgisi düzenleme. Satıcı "Şu ürünün adını değiştir", "Açıklamasını güncelle", "Açıklamayı daha iyi yaz", "Materyal özelliğini pamuk yap", "Rengini bordo yap", "Şu görseli ekle / sil / kapak yap", "Görselleri siteden yeniden al" dediğinde kullan. Tek ürünün Hupiko'daki adını, açıklamasını, özelliklerini ya da görsellerini değiştirir; değişiklik platformlara Hupiko'nun gönderim kurallarıyla gider ve Hupiko İşlem Günlüğü'nde görünür.
 ---
 
 # Ürün Bilgisi Düzenleme
@@ -13,15 +13,18 @@ Bu araçlar yalnız bağlantıda "Değişiklik yapsın" izni verilmişse ve üye
 2. Mevcut değeri oku: `products.detail` ürünün adını, Hupiko'daki seçenek değerlerini (ör. Renk, Beden) ve her platformun dolu kategori özelliklerini verir.
 3. Değişikliği satıcıya önce göster (önceki → yeni), onaylarsa aracı çağır:
    - Ad: `products.set_name` (`currentValue` şu anki ad, `newValue` yeni ad; 3-200 karakter).
-   - Açıklama: `products.set_description` (`currentValue` şu anki açıklama). Açıklama ürün ailesinin ortak açıklamasıdır; aynı ürünün tüm renk / beden seçeneklerine gider. Şu anki açıklamayı bilmiyorsan araç değişiklik yapmadan mevcut açıklamayı `mevcutDeger` alanında döndürür; yeni metni ona göre hazırla ve satıcıya göster.
+   - Açıklama: `products.set_description` (`currentValue` şu anki açıklama). Açıklama ürün ailesinin ortak açıklamasıdır; aynı ürünün tüm renk / beden seçeneklerine gider. Şu anki açıklamayı bilmiyorsan araç değişiklik yapmadan mevcut açıklamayı `mevcutDeger` alanında döndürür; yeni metni ona göre hazırla ve satıcıya göster. Satıcı bir şablon ya da biçimli metin verdiyse yapısını HTML ile koru, düz paragrafa çevirme: paragraf `<p>`, başlık `<h2>` / `<h3>`, madde `<ul><li>`, numaralı liste `<ol><li>`, kalın `<strong>`, etiket-değer satırı ve özellik tablosu `<ul><li><strong>Etiket:</strong> Değer</li></ul>`. Etiketsiz düz metinde satır sonları kaybolur.
    - Özellik: `products.set_attributes`. `platform` TRENDYOL, HEPSIBURADA ya da WOOCOMMERCE ise o platformun kategori özellikleri; HUPIKO ise ürünün Hupiko'daki seçenek değerleri. Her değişiklikte `attribute` (özellik adı), `currentValue` (şu anki değer, boşsa null), `newValue` (yeni değer, silmek için null).
-4. Sonucu aktar: `sonuc`, değişen değerler, `gonderilecekPlatformlar`, varsa `uyarilar` ve `bosZorunluOzellikler`, en sonda `panelAdresi` ("Hupiko'da aç").
+   - Görsel ekleme, silme, sıralama: `products.set_images`. `currentImages` `products.detail`'in döndürdüğü görsel bağlantıları (sırasıyla), `images` galerinin son hâli (ilk görsel kapak): kalacak bağlantılar + eklenecek herkese açık bağlantılar. Satıcıya önceki ve yeni sırayı göster. Satıcının bilgisayarındaki fotoğrafın bağlantısı yoktur; Hupiko'daki ürün sayfasından yüklenir.
+   - Görselleri platformdan yeniden alma ("sitede görselleri değiştirdim, Hupiko eskilerde kaldı"): `products.import_images` (`platform` TRENDYOL, HEPSIBURADA ya da WOOCOMMERCE; `currentImages` şu anki bağlantılar). Hupiko platformda değişen görselleri otomatik almaz. `pushOthers` yalnız satıcı "diğer platformlara da gönder" derse true.
+4. Sonucu aktar: `sonuc`, değişen değerler, `gonderilecekPlatformlar`, varsa `uyarilar` ve `bosZorunluOzellikler`, en sonda `panelAdresi` ("Hupiko'da aç"). Görsel araçlarında eklenen / kaldırılan sayısını ve `platformlar` satırlarını aynen aktar: görsel gönderimi açık platformda platformdaki görseller Hupiko galerisiyle değiştirilir.
 
 ## Reddedilen değişiklik
 
 Araç `yazilmadi` döndürürse hiçbir şey değişmemiştir. Nedeni satıcıya aynen aktar:
 
-- `mevcutDeger` döndüyse Hupiko'daki değer farklıdır; yeni değeri onunla karşılaştırıp satıcıya yeniden sor.
+- `mevcutDeger` (görselde `mevcutGorseller`) döndüyse Hupiko'daki değer farklıdır; yeni değeri onunla karşılaştırıp satıcıya yeniden sor.
+- `gorselSorunlari` döndüyse o bağlantılar indirilemedi; satıcıdan herkese açık başka bağlantı iste.
 - `reddedilenler` içinde `secenekler` varsa değer o özelliğin seçenek listesinde yoktur; listeden uygun olanı satıcıya öner.
 - `ozellikAdlari` döndüyse verilen ad o platformda yok; doğru adı bu listeden seç.
 - Onaylı listelemede platform özelliği değiştirilemez (yalnız boş zorunlu özellik doldurulur); `platformPaneli` bağlantısını ver.
@@ -30,9 +33,9 @@ Araç `yazilmadi` döndürürse hiçbir şey değişmemiştir. Nedeni satıcıya
 ## Sınırlar
 
 - Her çağrı tek ürün. Satıcı çok ürün isterse her ürün için ayrı onay al; toplu değişiklik için Hupiko panelindeki Toplu Düzenle'yi öner.
-- Fiyat, stok, kategori, marka, görsel ve KDV bu araçlarla değişmez.
+- Fiyat, stok, kategori, marka ve KDV bu araçlarla değişmez.
 - Açıklama ya da ad metnine müşteri telefonu, adresi, e-postası ya da kimlik numarası yazma; bu bilgiler Hupiko'dan gelmez ve ürün metnine girmez.
-- Değişiklik Hupiko İşlem Günlüğü'nde "yapay zeka asistanı üzerinden" olarak görünür; Hupiko ayrıca bildirim göndermez.
+- Değişiklik Hupiko İşlem Günlüğü'nde yapan üye ve yapay zeka uygulamasının adıyla ("Ayşe · Claude") görünür; Hupiko ayrıca bildirim göndermez.
 
 ## Ortak Kurallar
 
@@ -43,7 +46,8 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 - **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası. Satılan şeye "ürün" de.
-- **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı fiyat, stok, sipariş ya da başka bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Tek istisna ürün adı, açıklaması ve özellikleri: bunun için `urun-bilgisi-duzenleme` becerisine geç.
+- **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.
+- **İstisna: fiyat ve stok.** Tek ürünün fiyatı ya da indirimli fiyatı için `kar-dusen-urunler` becerisindeki "Fiyat güncelleme" adımına, stoğu için `stok-uyari-turu` becerisindeki "Stok girişi" adımına geç. Önce mevcut değeri oku ve göster, satıcı onaylamadan uygulama; her çağrı tek ürün.
 - **İstisna: eşleme.** `kategori-marka-esleme` becerisi yalnız satıcının sohbette onayladığı kategori ya da marka eşlemesini kaydeder; kuralları o becerinin içindedir.
 - **İstisna: yeni ürün.** Satıcı Hupiko'ya yeni ürün eklenmesini isterse `yeni-urun-ekleme` becerisine geç; kuralları o becerinin içindedir.
 - **İstisna: platformda listeleme.** Satıcı ürünün bir platformda listelenmesini isterse `platformda-listeleme` becerisine geç; kuralları o becerinin içindedir.
