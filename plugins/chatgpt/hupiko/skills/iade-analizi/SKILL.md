@@ -1,27 +1,31 @@
 ---
 name: iade-analizi
-description: İade analizi. Satıcı "En çok hangi ürünler iade ediliyor?", "İade oranım neden yüksek?", "İadeler arttı mı?", "İade raporu" dediğinde kullan. İade oranı en yüksek ürünleri son 30 ve son 90 günle karşılaştırır; hem çok satan hem çok iade edilen ürünleri ve iadesi kârı düşüren ürünleri ayrı başlıkta gösterir.
+description: İade analizi. Satıcı "En çok hangi ürünler iade ediliyor?", "İade oranım neden yüksek?", "İadeler arttı mı?", "Şu ürünün iade oranı kaç?", "İade raporu" dediğinde kullan. Dönemin iade oranını, iade nedenlerini ve platform başına oranı verir; iade oranı en yüksek ürünleri son 30 ve son 90 günle karşılaştırır; hem çok satan hem çok iade edilen ürünleri ve iadesi kârı düşüren ürünleri ayrı başlıkta gösterir.
 ---
 
 # İade Analizi
 
-İade aracı platform süzgeci almaz; sonuç tüm platformların toplamıdır. İade oranı Hupiko'nun tek tanımıdır (dönemde satılan adetten iade edilen pay).
+Satıcı platform söylemezse sonuç tüm platformların toplamıdır; söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA ya da WOOCOMMERCE). İade oranı Hupiko'nun tek tanımıdır (dönemde satılan adetten iade edilen pay). İadeler yaklaşık 2 haftada netleşir: araç dönemin olgunlaşmadığını söylüyorsa oranın henüz düşük görünebileceğini belirt.
+
+Satıcı tek bir ürünü soruyorsa ("Mavi Kupa'nın iade oranı kaç") listeyi çıkarma: `products.performance` (ürün adı, barkod ya da stok kodu, dönem `30d`) ile o ürünün iade oranını, iade nedenlerini, mağaza ortalamasını ve platform kırılımını ver.
 
 ## Adımlar
 
-1. `returns.top_products` (dönem `30d`, `limit` 10): son 30 gün.
-2. `returns.top_products` (dönem `90d`, `limit` 10): son 90 gün.
-3. `sales.top_products` (dönem `30d`, `metric` qty, `limit` 10): çok satanlar.
-4. `profit.worst_products` (dönem `30d`, `limit` 10): kârı en düşük ürünler.
+1. `returns.summary` (dönem `30d`): iade oranı ve önceki dönem, platform başına oran, iade nedenleri, iade adedi ve tutarı, teslim edilemeyen oranı.
+2. `returns.top_products` (dönem `30d`, `limit` 10): son 30 gün.
+3. `returns.top_products` (dönem `90d`, `limit` 10): son 90 gün.
+4. `sales.top_products` (dönem `30d`, `metric` qty, `limit` 10): çok satanlar.
+5. `profit.worst_products` (dönem `30d`, `limit` 10): kârı en düşük ürünler.
 
 ## Çıktı
 
-1. **Özet**: son 30 günün en yüksek iade oranlı ürünü ve 90 güne göre durumu.
-2. **İade Oranı En Yüksek Ürünler** tablosu: Ürün, İade Adedi, Satış Adedi, Oran (30 gün), Oran (90 gün). Yalnız bir dönemde listede olan ürünün diğer sütunu "-".
-3. **Hem Çok Satan Hem Çok İade Edilen**: iki listede de olan ürünler; iade etkisi en büyük olanlar bunlardır.
-4. **İadesi Kârı Düşürenler**: iade listesinde olup kârı en düşük ürünler arasında da olanlar.
+1. **Özet**: son 30 günün iade oranı ve önceki döneme göre değişimi, en sık iade nedeni, en yüksek iade oranlı ürün ve 90 güne göre durumu.
+2. **Platformlar**: Trendyol, Hepsiburada ve WooCommerce için iade oranı (`returns.summary` platform satırları).
+3. **İade Oranı En Yüksek Ürünler** tablosu: Ürün, İade Adedi, Satış Adedi, Oran (30 gün), Oran (90 gün). Yalnız bir dönemde listede olan ürünün diğer sütunu "-".
+4. **Hem Çok Satan Hem Çok İade Edilen**: iki listede de olan ürünler; iade etkisi en büyük olanlar bunlardır.
+5. **İadesi Kârı Düşürenler**: iade listesinde olup kârı en düşük ürünler arasında da olanlar.
 
-İade nedenleri Hupiko araçlarından gelmez; satıcı neden sorarsa bunu söyle ve iade raporunun `panelAdresi` bağlantısını ver.
+İade nedenleri `returns.summary` (dönemin dağılımı) ve `returns.top_products` (ürün satırında en sık nedenler) yanıtında gelir; müşterinin iade açıklama metni gelmez.
 
 ## Ortak Kurallar
 

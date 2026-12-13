@@ -1,30 +1,35 @@
 ---
 name: aylik-kapanis-raporu
-description: Aylık kapanış raporu. Satıcı "Geçen ayı kapat", "Kasım nasıl geçti?", "Aylık rapor", "Ay sonu özeti" dediğinde kullan. Aylık net ciro ve önceki aya göre değişim, platform tablosu, en çok satan ürünler, iadesi öne çıkan ürünler, kârı en düşük ürünler, maliyeti girilmemiş ürün sayısı ve üç platformun hakediş durumunu tek raporda toplar.
+description: Aylık kapanış raporu. Satıcı "Geçen ayı kapat", "Kasım nasıl geçti?", "Aylık rapor", "Ay sonu özeti" dediğinde kullan. Aylık net ciro ve önceki aya göre değişim, net kâr ve gelir-gider kalemleri, işletme gideri, son aylarla karşılaştırma, platform tablosu, en çok satan ürünler, iadesi öne çıkan ürünler, kârı en düşük ürünler, maliyeti girilmemiş ürün sayısı ve üç platformun hakediş durumunu tek raporda toplar.
 ---
 
 # Aylık Kapanış Raporu
 
-Varsayılan dönem `last-month` (geçen ay). Satıcı "bu ay" derse `month` kullan. Hupiko yalnız hazır dönemleri bilir: belirli bir ay adı söylenirse ve bu geçen ay ya da bu ay değilse, bunu söyle ve en yakın hazır dönemi öner.
+Varsayılan dönem `last-month` (geçen ay). Satıcı "bu ay" derse `month` kullan. Hupiko yalnız hazır dönemleri bilir: belirli bir ay adı söylenirse ve bu geçen ay ya da bu ay değilse, o ayın ciro, sipariş, kâr ve giderini `sales.monthly` yanıtındaki o ayın satırından ver; ürün, iade ve hakediş bölümleri için en yakın hazır dönemi öner.
 
 ## Adımlar
 
-1. `sales.revenue` (dönem): net ciro, sipariş, ortalama sepet, önceki aya göre değişim.
-2. `sales.by_platform` (dönem): platform kırılımı.
-3. `sales.top_products` (dönem, `metric` revenue, `limit` 10): ciroya göre ilk 10 ürün.
-4. `returns.top_products` (dönem): iade oranı en yüksek ürünler.
-5. `profit.worst_products` (dönem, `limit` 10): kârı en düşük 10 ürün ve maliyeti girilmemiş ürün sayısı.
-6. `payouts.schedule`: üç platform için ayrı ayrı çağır, `platform` TRENDYOL, HEPSIBURADA, WOOCOMMERCE.
+1. `sales.revenue` (dönem): net ciro, sipariş, ortalama sepet, önceki aya göre değişim, iptal oranı.
+2. `profit.summary` (dönem): net kâr (işletme gideri düşülmüş), marj, gelir-gider kalemleri, önceki aya göre değişim.
+3. `expenses.summary` (dönem): işletme gideri toplamı ve kategori kırılımı.
+4. `sales.monthly` (`range` last12): son 12 ayın ciro ve net kârı; bu ayı önceki aylarla karşılaştırmak için.
+5. `sales.by_platform` (dönem): platform kırılımı.
+6. `sales.top_products` (dönem, `metric` revenue, `limit` 10): ciroya göre ilk 10 ürün.
+7. `returns.top_products` (dönem): iade oranı en yüksek ürünler.
+8. `profit.worst_products` (dönem, `limit` 10): kârı en düşük 10 ürün ve maliyeti girilmemiş ürün sayısı.
+9. `payouts.schedule`: üç platform için ayrı ayrı çağır, `platform` TRENDYOL, HEPSIBURADA, WOOCOMMERCE.
 
 ## Çıktı
 
-1. **Ayın Özeti** (3 cümle): net ciro, sipariş sayısı, ortalama sepet, önceki aya göre değişim.
-2. **Platformlar** tablosu: Platform, Sipariş, Net Ciro, Pay.
-3. **Ciroya Göre İlk 10 Ürün** tablosu.
-4. **İadesi Öne Çıkan Ürünler**: ilk 3 ürün.
-5. **Kârı En Düşük 10 Ürün** tablosu: Ürün, Net Kâr, Marj, Ciro. Maliyeti girilmemiş ürün sayısı sıfırdan büyükse tablonun altına "Maliyeti girilmemiş N ürün kâr hesabına girmedi" notu.
-6. **Hakediş Durumu** tablosu: Platform, Sıradaki Ödeme Günü, Tutar, Geciken, Son 30 Günde Ödenen. WooCommerce satırı satıcının sanal POS ödemeleridir.
-7. **Kapanış Notları**: en çok 3 madde.
+1. **Ayın Özeti** (3 cümle): net ciro, sipariş sayısı, ortalama sepet, net kâr ve marj, önceki aya göre değişim.
+2. **Kâr ve Giderler** tablosu: ciro, platform komisyonu, kargo, hizmet bedeli, ürün maliyeti, iade zararı, işletme gideri, net kâr (`profit.summary` kalemleri); altında giderin en büyük 3 kategorisi.
+3. **Son 12 Ay**: ay, net ciro, net kâr (`sales.monthly`); bu ayın son 12 ay içindeki yeri tek cümleyle.
+4. **Platformlar** tablosu: Platform, Sipariş, Net Ciro, Pay.
+5. **Ciroya Göre İlk 10 Ürün** tablosu.
+6. **İadesi Öne Çıkan Ürünler**: ilk 3 ürün.
+7. **Kârı En Düşük 10 Ürün** tablosu: Ürün, Net Kâr, Marj, Ciro. Maliyeti girilmemiş ürün sayısı sıfırdan büyükse tablonun altına "Maliyeti girilmemiş N ürün kâr hesabına girmedi" notu.
+8. **Hakediş Durumu** tablosu: Platform, Sıradaki Ödeme Günü, Tutar, Geciken, Son 30 Günde Ödenen. WooCommerce satırı satıcının sanal POS ödemeleridir.
+9. **Kapanış Notları**: en çok 3 madde.
 
 ## Ortak Kurallar
 

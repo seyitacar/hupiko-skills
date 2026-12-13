@@ -1,6 +1,6 @@
 ---
 name: yukselen-dusen-urunler
-description: Satışı yükselen ve düşen ürünler. Satıcı "Hangi ürünlerin satışı düştü?", "Bu hafta parlayan ürün var mı?", "Satışı artan ürünler", "Hangi ürünler gözden düştü?" dediğinde kullan. Çok satan ürünlerin bu dönem ve önceki dönem satış adetlerini karşılaştırır; en çok artanları ve en çok azalanları iki tabloda verir, düşenlerde stok durumunu not eder.
+description: Satışı yükselen ve düşen ürünler. Satıcı "Hangi ürünlerin satışı düştü?", "Bu hafta parlayan ürün var mı?", "Satışı artan ürünler", "Hangi ürünler gözden düştü?" ya da "Yeni satmaya başlayan ürünler" dediğinde kullan. Bu dönem ve önceki dönem satış adetlerini karşılaştırır; en çok artanları, en çok azalanları ve yeni satmaya başlayanları ayrı tablolarda verir, düşenlerde stok durumunu not eder.
 ---
 
 # Satışı Yükselen ve Düşen Ürünler
@@ -9,17 +9,17 @@ Varsayılan dönem `7d`. Satıcı "bu ay" derse `month`, "son 30 gün" derse `30
 
 ## Adımlar
 
-1. `sales.top_products` (dönem, platform, `metric` qty, `limit` 10): 3 sayfaya kadar topla. Her satırda bu dönemin adedi ve önceki dönemin adedi gelir.
-2. Her ürün için fark = bu dönem adedi - önceki dönem adedi (hesaplandı).
-3. `stock.low` ve `stock.out` (ilk sayfalar): azalan listesindeki ürünlerin stok durumunu kontrol etmek için, stok koduna göre eşleştir.
+1. `sales.movers` (`kind` risers, dönem, platform, `limit` 10): satışı en çok yükselen ürünler; satırda bu dönem adedi, önceki dönem adedi ve değişim gelir.
+2. `sales.movers` (`kind` declining, dönem, platform, `limit` 10): satışı en çok düşen ürünler.
+3. `sales.movers` (`kind` newcomers, dönem, platform, `limit` 10): dönemde ilk kez satan ürünler.
+4. `stock.low` ve `stock.out` (ilk sayfalar): düşen listesindeki ürünlerin stok durumunu kontrol etmek için, stok koduna göre eşleştir.
 
 ## Çıktı
 
 1. **Özet**: en çok artan ve en çok azalan ürün.
-2. **En Çok Artanlar** tablosu (en çok 10): Ürün, Bu Dönem, Önceki Dönem, Fark (hesaplandı).
-3. **En Çok Azalanlar** tablosu (en çok 10): aynı sütunlar + Not. Stoğu tükenmiş ya da azalmış ürünlerde Not "stok azaldı / tükendi": satış düşüşü talepten değil stoktan olabilir.
-
-Liste yalnız bu dönemin çok satanlarından kurulur; önceki dönemde satıp bu dönem hiç satmayan ürün bu araçla görünmez. Bunu tablonun altında tek cümleyle belirt.
+2. **En Çok Artanlar** tablosu (en çok 10): Ürün, Bu Dönem, Önceki Dönem, Değişim.
+3. **En Çok Azalanlar** tablosu (en çok 10): aynı sütunlar + Not. Stoğu tükenmiş ya da azalmış ürünlerde Not "stok azaldı / tükendi": satış düşüşü talepten değil stoktan olabilir. Araç stoğu biten ürünleri bu listede gizler; gizlenen ürün sayısı yanıtta gelirse tablonun altında belirt.
+4. **Yeni Satmaya Başlayanlar** (en çok 10): Ürün, Bu Dönem.
 
 ## Ortak Kurallar
 

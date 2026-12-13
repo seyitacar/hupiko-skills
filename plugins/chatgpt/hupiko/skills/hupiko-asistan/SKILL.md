@@ -21,6 +21,7 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | Ödemeler, hakediş, geciken ödeme | `hakedis-takvimi` |
 | Tek bir siparişin durumu | `siparis-sorgulama` |
 | Satışı artan ya da düşen ürünler | `yukselen-dusen-urunler` |
+| Net kâr, kâr marjı, gider, hangi platform daha kârlı | `aylik-kapanis-raporu` ya da `platform-karsilastirmasi`; tek soru için doğrudan `profit.summary` / `profit.by_platform` |
 | Ürünün fiyatını ya da indirimli fiyatını değiştirme, indirim hazırlama | `kar-dusen-urunler` (Fiyat güncelleme) |
 | Gelen malı stoğa işleme, sayım farkı, stok değiştirme | `stok-uyari-turu` (Stok girişi) |
 | Ürünün adını, açıklamasını ya da özelliğini değiştirme | `urun-bilgisi-duzenleme` |
@@ -48,10 +49,17 @@ Satıcı "mağazam nasıl" gibi genel bir soru sorduysa şu araçları çağır 
 
 ## Araç seçimi
 
-- Ciro, sipariş, ortalama sepet: `sales.revenue`. Platform kırılımı: `sales.by_platform`.
-- Çok satan ürünler: `sales.top_products` (adede ya da ciroya göre).
-- İade: `returns.top_products`. Kâr: `profit.worst_products`.
-- Stok: `stock.low`, `stock.out`. Ürün arama: `products.find`; tek ürünün tüm bilgisi: `products.detail`.
+- Ciro, sipariş, ortalama sepet, iptal oranı: `sales.revenue`. Platform kırılımı: `sales.by_platform`. Ay ay ciro, kâr ve gider ("Ekim'de ne sattım" dahil, o ayın satırı): `sales.monthly`.
+- Çok satan ürünler: `sales.top_products` (adede ya da ciroya göre). Satışı yükselen, düşen ya da yeni satmaya başlayan ürünler: `sales.movers`.
+- İndirim ve kupon: `sales.discounts`. İllere göre satış: `sales.regions`. Satış saatleri: `sales.hours`. Sepet ortalaması ve sepet bantları: `sales.basket`.
+- Tek ürünün satışı, cirosu, kârı, iade oranı, iade nedenleri ve platform kırılımı: `products.performance` (ad, barkod ya da stok kodu).
+- İade oranı, iade nedenleri, iade tutarı ve platform başına iade oranı: `returns.summary`. İade oranı en yüksek ürünler: `returns.top_products`. İadeler ekranındaki bekleyen / onaylanan adetler: `returns.status_counts`.
+- Net kâr ve gelir-gider kalemleri (komisyon, kargo, hizmet bedeli, ürün maliyeti, gider): `profit.summary`. Platform başına kâr: `profit.by_platform`. En az kâr eden ürünler: `profit.worst_products`; en kârlı ürünler aynı araçta `direction` best.
+- İşletme gideri: `expenses.summary`. Kargo faturası, itiraz edilebilir kargo tutarı: `cargo.summary`. Zamanında / geç kargolanan sipariş: `shipping.performance`.
+- Müşteriler (tekrar alan, sadık, VIP, çok iade eden): `customers.list`. Yeni ve dönen müşteri oranı: `customers.retention`.
+- Stok: `stock.low`, `stock.out`; stok değeri ve bağlı sermaye: `stock.summary`; satmayan ürünler: `stock.dormant`. Tedarikçi başına satış: `suppliers.report`.
+- Kendi sitenizin ziyaretçi ve dönüşüm sayıları (Google Analytics): `traffic.summary`. Trendyol ve Hepsiburada mağaza trafiği Hupiko'da yoktur.
+- Ürün arama: `products.find`; tek ürünün tüm bilgisi: `products.detail`.
 - Katalog sağlığı ve platform tutarsızlıkları (stok, fiyat, KDV, platformda olmayan ürün, içerik, ürün adı, özellik): önce `catalog.health` (tür başına sayı + katalog işleri), ürünler için `catalog.mismatches` (`tab` ile tür). Bu araçlar yalnız okur; düzeltme aşağıdaki "Tutarsızlık giderme" adımıyla ya da panelde Platform Tutarsızlıkları sayfasından yapılır.
 - Platforma gönderilen ürünün sonucu ("gönderdiğim ürün ne oldu", "Trendyol onayladı mı"): `listings.status` (stok kodu, isteğe bağlı platform). Durumu aracın söylediği adla aktar; "Gönderildi" ya da "Gönderiliyor" ürünün platformda satışta olduğu anlamına gelmez, satışta olan ürün "Yayında" görünür. Ret varsa nedeni ve satıcı paneli bağlantısını ver. Bu araç yalnız okur; gönderim `platformda-listeleme` becerisiyle ya da panelden yapılır.
 - Sipariş: `orders.find` (tek tanımlayıcı), `orders.status_counts`.
@@ -71,7 +79,7 @@ Platformda olmayan ürün (`listing`): ürünü platformda açık bir listelemey
 
 Her çağrı tek ürün ve tek platform satırı içindir; toplu giderme panelden yapılır. Trendyol, Hepsiburada ve WooCommerce aynı aksiyonlarla çalışır.
 
-Hupiko'da cevabı olmayan sorularda (kampanya, kupon, komisyon, reklam) bunu açıkça söyle; tahmin yürütme.
+Hupiko'da cevabı olmayan sorularda (kampanya takvimi, reklam) bunu açıkça söyle; tahmin yürütme.
 
 ## Ortak Kurallar
 

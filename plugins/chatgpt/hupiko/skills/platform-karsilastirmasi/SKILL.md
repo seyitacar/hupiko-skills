@@ -1,6 +1,6 @@
 ---
 name: platform-karsilastirmasi
-description: Platform karşılaştırması. Satıcı "Trendyol mu Hepsiburada mı daha iyi?", "Kendi sitem ne kadar satıyor?", "Hangi platformda daha çok satıyorum?", "Platformları karşılaştır" dediğinde kullan. Trendyol, Hepsiburada ve WooCommerce (satıcının kendi sitesi) için sipariş, net ciro, cirodaki pay ve önceki döneme göre değişimi yan yana koyar; her platformun en çok satan ürünlerini listeler.
+description: Platform karşılaştırması. Satıcı "Trendyol mu Hepsiburada mı daha iyi?", "Kendi sitem ne kadar satıyor?", "Hangi platformda daha çok satıyorum?", "Platformları karşılaştır" dediğinde kullan. Trendyol, Hepsiburada ve WooCommerce (satıcının kendi sitesi) için sipariş, net ciro, cirodaki pay, önceki döneme göre değişim, net kâr, kâr marjı ve iade oranını yan yana koyar; her platformun en çok satan ürünlerini listeler.
 ---
 
 # Platform Karşılaştırması
@@ -11,14 +11,17 @@ Varsayılan dönem `30d`. Üç platform her zaman birlikte değerlendirilir: TRE
 
 1. `sales.by_platform` (dönem): platform başına sipariş, net ciro, pay.
 2. `sales.revenue` (dönem, her platform için ayrı `platform`): önceki döneme göre değişim ve ortalama sepet.
-3. `sales.top_products` (dönem, her platform için ayrı `platform`, `metric` qty, `limit` 5): platform başına ilk 5 ürün.
+3. `profit.by_platform` (dönem): platform başına net ciro, komisyon, kargo, hizmet bedeli, ürün maliyeti, iade zararı, net kâr ve marj.
+4. `returns.summary` (dönem): platform başına iade oranı.
+5. `sales.top_products` (dönem, her platform için ayrı `platform`, `metric` qty, `limit` 5): platform başına ilk 5 ürün.
 
 ## Çıktı
 
-1. **Özet**: cironun en büyük payı hangi platformda, en hızlı büyüyen platform (önceki döneme göre değişim).
-2. **Platformlar** tablosu: Platform, Sipariş, Net Ciro, Pay, Ortalama Sepet, Önceki Döneme Göre.
-3. **Platform Başına İlk 5 Ürün**: her platform için ayrı kısa liste.
-4. **Yalnız Tek Platformda Satanlar**: bir platformun ilk 5'inde olup diğer platformların listesinde görünmeyen ürünler (hesaplandı). Bu ürünler diğer platformlarda listelenmemiş olabilir; bunu kesin bilgi gibi yazma, "diğer platformların ilk 5'inde yok" de.
+1. **Özet**: cironun en büyük payı hangi platformda, en kârlı platform (marj), en hızlı büyüyen platform (önceki döneme göre değişim).
+2. **Platformlar** tablosu: Platform, Sipariş, Net Ciro, Pay, Ortalama Sepet, Önceki Döneme Göre, Net Kâr, Marj, İade Oranı. Üyenin kâr verisini görme yetkisi yoksa Net Kâr ve Marj sütunlarını çıkar.
+3. **Platform Kesintileri**: komisyon, kargo ve hizmet bedelinin platform başına tutarı (`profit.by_platform`); işletme gideri platformlara dağıtılmaz.
+4. **Platform Başına İlk 5 Ürün**: her platform için ayrı kısa liste.
+5. **Yalnız Tek Platformda Satanlar**: bir platformun ilk 5'inde olup diğer platformların listesinde görünmeyen ürünler (hesaplandı). Bu ürünler diğer platformlarda listelenmemiş olabilir; bunu kesin bilgi gibi yazma, "diğer platformların ilk 5'inde yok" de.
 
 ## Ortak Kurallar
 
