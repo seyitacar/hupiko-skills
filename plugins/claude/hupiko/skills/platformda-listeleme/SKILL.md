@@ -23,7 +23,7 @@ Platformlar: Trendyol, Hepsiburada ve WooCommerce (satıcının kendi sitesi). T
    - Ürün Hupiko'da yoksa önce `yeni-urun-ekleme` becerisiyle eklenir.
 4. Eksikler tamamlanınca hazırlığı yeniden oku. Göndermeden önce satıcıya ürün adı, stok kodları ve platformu söyle; satıcı onaylarsa `listings.publish` aracını çağır.
 5. Ailenin bir kısmı hazırsa (ör. beş rengin üçü) eksiği olan üye varken hiçbiri gönderilmez. Satıcı açıkça "hazır olanları gönder" derse `listings.publish` aracını `onlyReady: true` ile çağır; eksikli üyeler kalır.
-6. Sonucu aktar: `sonuc` alanını aynen söyle. Gönderim sıraya alınmıştır, ürün henüz platformda satışta değildir: Trendyol ve Hepsiburada'da platform onayından sonra, WooCommerce'te gönderim tamamlanınca satışa açılır. Satıcı "ne oldu" diye sorduğunda `listings.status` ile durumu oku (Onay Bekliyor, Onaylanmadı ve nedeni, Listelenemedi ve nedeni, Yayında).
+6. Sonucu aktar: `sonuc` alanını aynen söyle. Gönderim sıraya alınmıştır, ürün henüz platformda satışta değildir: Trendyol ve Hepsiburada'da platform onayından sonra, WooCommerce'te gönderim tamamlanınca satışa açılır. Satıcı "ne oldu" diye sorduğunda `listings.status` ile durumu oku (Onay Bekliyor, Onaylanmadı ve nedeni, Listelenemedi ve nedeni, Yayında). Ürün satışa açılınca `products.detail` o platformdaki ürün sayfası linkini verir; linki satıcıya ver.
 
 ## Toplu gönderim
 

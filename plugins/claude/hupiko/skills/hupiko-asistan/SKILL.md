@@ -33,7 +33,7 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | Hupiko nasıl çalışır, bir ekran / ayar / kural ne işe yarar | Önce `help.search` ile ilgili yardım makalesini bul, `help.article` ile oku ve ondan cevapla |
 | Ürüne marka, barkod ya da Hupiko kategorisi atama | `platformda-listeleme` (eksik tamamlama adımı) |
 
-Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, fiyat, stok, tedarikçi ve tedarikçi kodu, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
+Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, fiyat, stok, tedarikçi ve tedarikçi kodu, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
 
 ## Genel durum özeti
 
