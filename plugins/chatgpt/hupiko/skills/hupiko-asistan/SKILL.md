@@ -19,7 +19,9 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | En çok iade edilen ürünler, iade oranı | `iade-analizi` |
 | Platformların karşılaştırması | `platform-karsilastirmasi` |
 | Ödemeler, hakediş, geciken ödeme | `hakedis-takvimi` |
-| Tek bir siparişin durumu | `siparis-sorgulama` |
+| Tek bir siparişin durumu, kalemleri, kârı, zaman çizelgesi; siparişi arşivleme | `siparis-sorgulama` |
+| Tek tek iadeler, bir iadenin ayrıntısı | `iade-analizi` (İade kayıtları) |
+| Ürünün maliyetini ya da desisini değiştirme, listelemeyi satışa kapatma / açma | Aşağıdaki "Maliyet, desi, satış durumu" adımı |
 | Satışı artan ya da düşen ürünler | `yukselen-dusen-urunler` |
 | Net kâr, kâr marjı, gider, hangi platform daha kârlı | `aylik-kapanis-raporu` ya da `platform-karsilastirmasi`; tek soru için doğrudan `profit.summary` / `profit.by_platform` |
 | Ürünün fiyatını ya da indirimli fiyatını değiştirme, indirim hazırlama | `kar-dusen-urunler` (Fiyat güncelleme) |
@@ -34,7 +36,7 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | Ürüne marka, barkod ya da Hupiko kategorisi atama | `platformda-listeleme` (eksik tamamlama adımı) |
 | Yanlış eşleşmiş listeleme, eşleşmeyi kaldırma, listelemeyi başka ürüne taşıma, iki ürünü birleştirme, eşleştirme önerisini onaylama / reddetme | Aşağıdaki "Eşleşme düzeltme" adımı |
 
-Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, fiyat, stok, tedarikçi ve tedarikçi kodu, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
+Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, açıklama, satış ve indirimli fiyat, stok, desi, ağırlık, GTİP, menşe, tedarikçi ve tedarikçi kodu, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
 
 ## Genel durum özeti
 
@@ -61,9 +63,10 @@ Satıcı "mağazam nasıl" gibi genel bir soru sorduysa şu araçları çağır 
 - Stok: `stock.low`, `stock.out`; stok değeri ve bağlı sermaye: `stock.summary`; satmayan ürünler: `stock.dormant`. Tedarikçi başına satış: `suppliers.report`.
 - Kendi sitenizin ziyaretçi ve dönüşüm sayıları (Google Analytics): `traffic.summary`. Trendyol ve Hepsiburada mağaza trafiği Hupiko'da yoktur.
 - Ürün arama: `products.find`; tek ürünün tüm bilgisi: `products.detail`.
-- Katalog sağlığı ve platform tutarsızlıkları (stok, fiyat, KDV, platformda olmayan ürün, içerik, ürün adı, özellik): önce `catalog.health` (tür başına sayı + katalog işleri), ürünler için `catalog.mismatches` (`tab` ile tür). Bu araçlar yalnız okur; düzeltme aşağıdaki "Tutarsızlık giderme" adımıyla ya da panelde Platform Tutarsızlıkları sayfasından yapılır.
+- Katalog sağlığı ve platform tutarsızlıkları (stok, fiyat, KDV, platformda olmayan ürün, içerik, ürün adı, özellik): önce `catalog.health` (tür başına sayı + katalog işleri), ürünler için `catalog.mismatches` (`tab` ile tür; yoksayılan satırlar `mismatchView` withIgnored ile). Bu araçlar yalnız okur; düzeltme aşağıdaki "Tutarsızlık giderme" adımıyla ya da panelde Platform Tutarsızlıkları sayfasından yapılır.
 - Platforma gönderilen ürünün sonucu ("gönderdiğim ürün ne oldu", "Trendyol onayladı mı"): `listings.status` (stok kodu, isteğe bağlı platform). Durumu aracın söylediği adla aktar; "Gönderildi" ya da "Gönderiliyor" ürünün platformda satışta olduğu anlamına gelmez, satışta olan ürün "Yayında" görünür. Ret varsa nedeni ve satıcı paneli bağlantısını ver. Bu araç yalnız okur; gönderim `platformda-listeleme` becerisiyle ya da panelden yapılır.
-- Sipariş: `orders.find` (tek tanımlayıcı), `orders.status_counts`.
+- Sipariş: `orders.find` (tek tanımlayıcı), `orders.status_counts`. Tek siparişin kalemleri, takip numarası, kargoya veriliş / teslim anı, fatura durumu, kâr dökümü, iptal nedeni ve zaman çizelgesi: `orders.detail` (sipariş numarası).
+- İade kayıtları tek tek (İadeler ekranının sekmeleri, sipariş no / ürün / takip no araması): `returns.list`; bir siparişin iadesinin ayrıntısı (ürün satırları, neden, çözüm, ödeme yöntemi, iade kargo kodu, değişim gönderisi): `returns.detail`.
 - Hakediş: `payouts.schedule` (platform başına ayrı çağrı).
 - Müşteri soruları: `questions.pending`. Yapılacaklar: `todos.summary`.
 - Kim, ne zaman, neyi değiştirdi ("görseller ne zaman gönderildi", "KRM-001 stoğunu kim değiştirdi", "bu hafta yapay zekayla neler yapıldı"): `activity.log` (İşlem Günlüğü; ürün adı / stok kodu / sipariş numarası `query`, üye `member`, panel ya da yapay zeka `via`, dönem, tür). Değişen değeri aracın verdiği önce → sonra hâliyle aktar.
@@ -82,6 +85,17 @@ Platformda olmayan ürün (`listing`): ürünü platformda açık bir listelemey
 Her çağrı tek ürün ve tek platform satırı içindir; toplu giderme panelden yapılır. Trendyol, Hepsiburada ve WooCommerce aynı aksiyonlarla çalışır.
 
 Hupiko'da cevabı olmayan sorularda (kampanya takvimi, reklam) bunu açıkça söyle; tahmin yürütme.
+
+## Maliyet, desi, satış durumu
+
+Yalnız satıcı açıkça isterse. Araç listende yoksa bağlantıda "Değişiklik yapsın" izni ya da üye rolünde yetki yoktur; panel bağlantısını ver.
+
+1. `products.detail` ile mevcut değeri oku ve satıcıya göster: maliyet (yetki varsa), desi ya da platform satış durumu (Satışta / Kapalı).
+2. Değişikliği tek satırla söyle (ör. "KRM-001 maliyeti 42,00 → 45,50 TL"), satıcı onaylarsa çağır:
+   - Maliyet: `products.set_cost` (`code`, `currentValue` şu anki maliyet, `newValue`). Maliyet platformlara gitmez.
+   - Desi: `products.set_deci` (`code`, `currentValue` şu anki desi, `newValue` tam sayı).
+   - Satışa kapat / aç: `listings.set_sale_state` (`code`, `platform`, `currentlyOnSale` şu anki durum, `onSale` istenen durum). Atlanan listeleme varsa nedenini aktar.
+3. Araç "yapılmadı" derse nedenini ve `panelAdresi` bağlantısını ver; mevcut değer tutmadıysa yeni değeri okuyup yeniden sor.
 
 ## Eşleşme düzeltme
 

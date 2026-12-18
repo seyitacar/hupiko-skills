@@ -15,6 +15,14 @@ description: Sipariş sorgulama. Satıcı bir siparişin durumunu sorduğunda ("
 
 Satıcının verdiği değer hangisi belli değilse önce sipariş numarası olarak dene; sonuç yoksa takip numarası olarak dene. Ad verdiyse `personName` kullan. Araç en yeni en çok 5 siparişi döndürür.
 
+## Sipariş detayı
+
+Satıcı tek siparişin ayrıntısını sorarsa (kalemler, takip numarası, ne zaman kargoya verildi / teslim edildi, faturası kesildi mi, bu siparişten ne kazandım, neden iptal oldu, sipariş geçmişi) `orders.detail` (`orderNo`; aynı numara birden çok platformda varsa `platform`). Kâr dökümü yalnız maliyeti görme yetkisi olan üyeye gelir. İadenin ayrıntısı için `returns.detail`.
+
+## Arşiv
+
+Satıcı açıkça isterse siparişi `orders.set_archived` ile arşivle ya da arşivden çıkar (`orderNo`, `currentlyArchived` şu anki arşiv durumu - `orders.find` ya da `orders.detail`'dan, `archived` istenen durum). Arşiv yalnız Siparişler listesindeki görünümü değiştirir; platforma yazılmaz.
+
 ## Bekleyen siparişler
 
 "Kaç sipariş bekliyor", "kargolanacak sipariş" sorularında `orders.status_counts` kullan.
@@ -23,7 +31,7 @@ Satıcının verdiği değer hangisi belli değilse önce sipariş numarası ola
 
 Her sipariş için kısa kart: Platform, Sipariş No, Durum, Tarih, Ürün Sayısı, Tutar, Alıcı Adı, arşivde mi. Birden çok sipariş döndüyse tablo. En sonda `panelAdresi` bağlantısı.
 
-Bulunamazsa hangi tanımlayıcıyla arandığını yaz ve diğer tanımlayıcıyı sor. Alıcının telefonu, adresi ve e-postası Hupiko'dan gelmez; bunlarla arama yapılmaz, satıcıdan isteme. Sipariş iptali, kargo ya da iade işlemi istenirse bunun Hupiko panelinden yapıldığını söyle.
+Bulunamazsa hangi tanımlayıcıyla arandığını yaz ve diğer tanımlayıcıyı sor. Alıcının telefonu, adresi ve e-postası Hupiko'dan gelmez; bunlarla arama yapılmaz, satıcıdan isteme. Sipariş iptali, kargolama, kargo etiketi ya da iade işlemi istenirse bunun Hupiko panelinden yapıldığını söyle; bu işlemler yapay zeka bağlantısında yoktur.
 
 ## Ortak Kurallar
 

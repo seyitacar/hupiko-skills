@@ -27,6 +27,15 @@ Satıcı tek bir ürünü soruyorsa ("Mavi Kupa'nın iade oranı kaç") listeyi 
 
 İade nedenleri `returns.summary` (dönemin dağılımı) ve `returns.top_products` (ürün satırında en sık nedenler) yanıtında gelir; müşterinin iade açıklama metni gelmez.
 
+## İade kayıtları
+
+Satıcı iadeleri tek tek görmek isterse ("işlem bekleyen iadelerim", "bu siparişin iadesi ne durumda", "para iadesi mi değişim mi") rapor adımlarını çalıştırma:
+
+- Liste: `returns.list` (`returnStatus` İadeler sekmesi: action, created, shipped, approved, rejected, all; `platform`; `query` sipariş no / ürün / takip no; geçmiş yıllar için `returnYears` all). Satırda tarih, durum, ürün, adet, neden, tutar, iade kargosu.
+- Tek iade: `returns.detail` (`orderNo`): ürün satırları, çözüm, ödeme yöntemi, iade kargo kodu, değişim gönderisi, otomatik onay zamanı. İadenin olay sırası `orders.detail` zaman çizelgesindedir.
+
+İade onayı, reddi ve para iadesi bu bağlantıda yoktur; Hupiko panelinden yapıldığını söyle.
+
 ## Ortak Kurallar
 
 Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
