@@ -66,6 +66,7 @@ Satıcı "mağazam nasıl" gibi genel bir soru sorduysa şu araçları çağır 
 - Sipariş: `orders.find` (tek tanımlayıcı), `orders.status_counts`.
 - Hakediş: `payouts.schedule` (platform başına ayrı çağrı).
 - Müşteri soruları: `questions.pending`. Yapılacaklar: `todos.summary`.
+- Kim, ne zaman, neyi değiştirdi ("görseller ne zaman gönderildi", "KRM-001 stoğunu kim değiştirdi", "bu hafta yapay zekayla neler yapıldı"): `activity.log` (İşlem Günlüğü; ürün adı / stok kodu / sipariş numarası `query`, üye `member`, panel ya da yapay zeka `via`, dönem, tür). Değişen değeri aracın verdiği önce → sonra hâliyle aktar.
 
 ## Tutarsızlık giderme
 
