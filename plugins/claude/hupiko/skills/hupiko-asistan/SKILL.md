@@ -32,6 +32,7 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | Çok ürünü birlikte listeleme | `platformda-listeleme` (Toplu gönderim) |
 | Hupiko nasıl çalışır, bir ekran / ayar / kural ne işe yarar | Önce `help.search` ile ilgili yardım makalesini bul, `help.article` ile oku ve ondan cevapla |
 | Ürüne marka, barkod ya da Hupiko kategorisi atama | `platformda-listeleme` (eksik tamamlama adımı) |
+| Yanlış eşleşmiş listeleme, eşleşmeyi kaldırma, listelemeyi başka ürüne taşıma, iki ürünü birleştirme, eşleştirme önerisini onaylama / reddetme | Aşağıdaki "Eşleşme düzeltme" adımı |
 
 Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, fiyat, stok, tedarikçi ve tedarikçi kodu, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
 
@@ -80,6 +81,18 @@ Platformda olmayan ürün (`listing`): ürünü platformda açık bir listelemey
 Her çağrı tek ürün ve tek platform satırı içindir; toplu giderme panelden yapılır. Trendyol, Hepsiburada ve WooCommerce aynı aksiyonlarla çalışır.
 
 Hupiko'da cevabı olmayan sorularda (kampanya takvimi, reklam) bunu açıkça söyle; tahmin yürütme.
+
+## Eşleşme düzeltme
+
+Yalnız satıcı açıkça isterse ("bu Trendyol listelemesi yanlış ürüne bağlı", "eşleşmeyi kaldır", "bu listelemeyi şu ürüne taşı", "bu iki ürünü birleştir", "bekleyen eşleştirme önerilerini göster"). Araçlar listende yoksa bağlantıda "Değişiklik yapsın" izni ya da üye rolünde yetki yoktur; panel bağlantısını ver. Her iş iki adımdır, önizlemesiz uygulama yapılmaz:
+
+1. Önizle: eşleşmeyi kaldırma `listings.unbind_preview`, listelemeyi başka ürüne taşıma `listings.move_preview` (`targetCode` hedef ürünün kodu, `moveOrders` siparişler de taşınsın mı), iki ürünü birleştirme `products.merge_preview` (`targetCode` kalacak ürün, `sourceCode` birleşip kalkacak ürün). Listeleme platform ve kodla seçilir: `code` Hupiko ürününün stok kodu ya da barkodu, `listingCode` platformdaki kod. Araç birden çok listeleme ya da ürün dönerse satıcıya göster, seçtir; sen seçme.
+2. Önizlemeyi satıcıya kısa tabloyla göster: listeleme, mevcut ve hedef ürün, taşınacak ya da üründe kalacak sipariş / iade sayısı, birleştirmede aynı kodla birleşecek seçenekler, stok sonucu ve farklı ürün bilgisi alanları (kalacak değer).
+3. Satıcı onaylarsa uygulama aracını (`listings.unbind`, `listings.move`, `products.merge`) AYNI parametrelerle ve önizlemenin `onizlemeKodu` değeri `previewCode` olarak çağır. Araç "yapılmadı" ve `guncelOnizleme` dönerse yeni önizlemeyi satıcıya göster, yeniden onay iste.
+
+Eşleştirme önerileri: `listings.match_suggestions` bekleyen önerileri listeler (bekleyen siparişi olan önce). Satıcı bir öneri için karar verince `listings.suggestion_preview` (platform + `listingCode`; birden çok aday varsa satıcının seçtiği ürün `targetCode`) ile önizle, eşleşecek ürünü, ürüne geçecek bekleyen sipariş sayısını ve fiyat / stok farkını göster; onaylarsa `listings.suggestion_decide` ile `decision` approve ya da dismiss ve `previewCode` gönder. Öneriyi satıcının kararı olmadan onaylama ya da reddetme.
+
+Her değişiklik İşlem Günlüğü'nde görünür; eşleşme kaldırma, taşıma ve birleştirme panelde Ürün Eşleştirme > Geçmiş'ten geri alınabilir. Trendyol, Hepsiburada ve WooCommerce aynı araçlarla çalışır.
 
 ## Ortak Kurallar
 
