@@ -36,7 +36,7 @@ Satıcının Trendyol, Hepsiburada ve WooCommerce (kendi sitesi) mağazalarını
 | Ürüne marka, barkod ya da Hupiko kategorisi atama | `platformda-listeleme` (eksik tamamlama adımı) |
 | Yanlış eşleşmiş listeleme, eşleşmeyi kaldırma, listelemeyi başka ürüne taşıma, iki ürünü birleştirme, eşleştirme önerisini onaylama / reddetme | Aşağıdaki "Eşleşme düzeltme" adımı |
 
-Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, açıklama, satış ve indirimli fiyat, stok, desi, ağırlık, GTİP, menşe, tedarikçi ve tedarikçi kodu, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
+Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, açıklama, satış ve indirimli fiyat, stok, maliyet ve desinin kaynağı, ağırlık, GTİP, menşe, tedarikçi, tedarikçi kodu ve tedarik süresi, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
 
 ## Genel durum özeti
 
@@ -62,13 +62,15 @@ Satıcı "mağazam nasıl" gibi genel bir soru sorduysa şu araçları çağır 
 - Müşteriler (tekrar alan, sadık, VIP, çok iade eden): `customers.list`. Yeni ve dönen müşteri oranı: `customers.retention`.
 - Stok: `stock.low`, `stock.out`; stok değeri ve bağlı sermaye: `stock.summary`; satmayan ürünler: `stock.dormant`. Tedarikçi başına satış: `suppliers.report`.
 - Kendi sitenizin ziyaretçi ve dönüşüm sayıları (Google Analytics): `traffic.summary`. Trendyol ve Hepsiburada mağaza trafiği Hupiko'da yoktur.
-- Ürün arama: `products.find`; tek ürünün tüm bilgisi: `products.detail`.
+- Ürün arama: `products.find`; tek ürünün tüm bilgisi: `products.detail`. Kategori, marka, etiket ya da sekmeyle süzülen ürün listesi ("Kupalar kategorisindeki ürünler", "tükenen ürünlerim", "X markalı ürünler kaç tane"): `products.list` (`categoryName`, `brandName`, `tagName`, `productTab`, `query`; sayfa sayfa, toplam yanıtta).
+- Tek ürünün platformdaki her listelemesi (aynı platformdaki ikinci listeleme, platform kodu / barkodu, Manuel Fiyat ya da Platform Fiyatı Korundu, platforma özel ad / açıklama / kategori, kampanya, buybox, platform özellikleri kırpılmadan): `listings.detail`.
+- Tek ürünün stok hareketleri (giriş / çıkış, neden, kim yaptı): `stock.movements` (stok kodu ya da barkod; `movement` in / out).
 - Katalog sağlığı ve platform tutarsızlıkları (stok, fiyat, KDV, platformda olmayan ürün, içerik, ürün adı, özellik): önce `catalog.health` (tür başına sayı + katalog işleri), ürünler için `catalog.mismatches` (`tab` ile tür; yoksayılan satırlar `mismatchView` withIgnored ile). Bu araçlar yalnız okur; düzeltme aşağıdaki "Tutarsızlık giderme" adımıyla ya da panelde Platform Tutarsızlıkları sayfasından yapılır.
 - Platforma gönderilen ürünün sonucu ("gönderdiğim ürün ne oldu", "Trendyol onayladı mı"): `listings.status` (stok kodu, isteğe bağlı platform). Durumu aracın söylediği adla aktar; "Gönderildi" ya da "Gönderiliyor" ürünün platformda satışta olduğu anlamına gelmez, satışta olan ürün "Yayında" görünür. Ret varsa nedeni ve satıcı paneli bağlantısını ver. Bu araç yalnız okur; gönderim `platformda-listeleme` becerisiyle ya da panelden yapılır.
 - Sipariş: `orders.find` (tek tanımlayıcı), `orders.status_counts`. Tek siparişin kalemleri, takip numarası, kargoya veriliş / teslim anı, fatura durumu, kâr dökümü, iptal nedeni ve zaman çizelgesi: `orders.detail` (sipariş numarası).
 - İade kayıtları tek tek (İadeler ekranının sekmeleri, sipariş no / ürün / takip no araması): `returns.list`; bir siparişin iadesinin ayrıntısı (ürün satırları, neden, çözüm, ödeme yöntemi, iade kargo kodu, değişim gönderisi): `returns.detail`.
 - Hakediş: `payouts.schedule` (platform başına ayrı çağrı).
-- Müşteri soruları: `questions.pending`. Yapılacaklar: `todos.summary`.
+- Müşteri soruları: `questions.pending`. Yapılacaklar: özet `todos.summary`; listenin tamamı (Düşük seviye dahil, sayfa sayfa): `todos.list` (`severity` ile tek seviye).
 - Kim, ne zaman, neyi değiştirdi ("görseller ne zaman gönderildi", "KRM-001 stoğunu kim değiştirdi", "bu hafta yapay zekayla neler yapıldı"): `activity.log` (İşlem Günlüğü; ürün adı / stok kodu / sipariş numarası `query`, üye `member`, panel ya da yapay zeka `via`, dönem, tür). Değişen değeri aracın verdiği önce → sonra hâliyle aktar.
 
 ## Tutarsızlık giderme
@@ -96,6 +98,13 @@ Yalnız satıcı açıkça isterse. Araç listende yoksa bağlantıda "Değişik
    - Desi: `products.set_deci` (`code`, `currentValue` şu anki desi, `newValue` tam sayı).
    - Satışa kapat / aç: `listings.set_sale_state` (`code`, `platform`, `currentlyOnSale` şu anki durum, `onSale` istenen durum). Atlanan listeleme varsa nedenini aktar.
 3. Araç "yapılmadı" derse nedenini ve `panelAdresi` bağlantısını ver; mevcut değer tutmadıysa yeni değeri okuyup yeniden sor.
+
+## Tedarikçi atama, aileye seçenek ekleme
+
+Yalnız satıcı açıkça isterse. Araç listende yoksa bağlantıda "Değişiklik yapsın" izni ya da üye rolünde yetki yoktur; panel bağlantısını ver.
+
+- Tedarikçi: `products.detail` ile şu anki tedarikçiyi göster, değişikliği tek satırla söyle, onaylarsa `products.set_supplier` (`code`, `currentSupplier` şu anki tedarikçi adı ya da null, `supplierName` yeni tedarikçi ya da null = kaldır, isteğe bağlı `supplierSku`). Her ürünün tek tedarikçisi olur; yeni atama öncekinin yerine geçer. Firmada olmayan ad yeni tedarikçi olarak açılır, bunu satıcıya söyle. Tedarikçi platformlara gitmez.
+- Aileye seçenek: `products.detail` ile ailenin üyelerini ve seçenek adlarını göster. Yeni üyenin seçenek değerleri ailedeki adlarla aynı olmalı. Ailede seçenek yoksa (tek ürün) önce satıcıya mevcut ürünün seçenek değerini sor ve `products.set_attributes` (platform HUPIKO) ile yaz. Sonra yeni üyenin stok kodu, fiyatı ve seçenek değerleriyle `products.add_variant` (`code` ailenin bir üyesi; isteğe bağlı barkod, indirimli fiyat, stok, maliyet, desi, ağırlık, `copyImages`). Yeni üye platformda listelenmez; satıcı isterse `platformda-listeleme` becerisiyle gönder.
 
 ## Eşleşme düzeltme
 

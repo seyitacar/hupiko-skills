@@ -26,7 +26,7 @@ Başlık: "Bugünün Listesi". Madde listesi, bu sırayla:
 5. **Yeni tükenen ürünler**: en çok 5 ürün, son satış tarihiyle.
 6. **Dünün özeti**: net ciro ve sipariş sayısı, önceki güne göre değişim.
 
-Boş maddeyi yazma ("bekleyen soru yok" gibi tek satır yeter). Sonda her madde için araç yanıtındaki `panelAdresi` bağlantılarını ver.
+Boş maddeyi yazma ("bekleyen soru yok" gibi tek satır yeter). Satıcı ilk 5 işten sonrasını ya da Düşük seviyedeki işleri isterse `todos.list` (sayfa sayfa; `severity` ile tek seviye). Sonda her madde için araç yanıtındaki `panelAdresi` bağlantılarını ver.
 
 ## Ortak Kurallar
 
