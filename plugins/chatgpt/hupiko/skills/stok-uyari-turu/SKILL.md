@@ -5,7 +5,7 @@ description: Stok uyarı turu ve stok girişi. Satıcı "Hangi ürünlerin stoğ
 
 # Stok Uyarı Turu
 
-Stok araçları dönem ya da platform süzgeci almaz; Hupiko stoğu tüm platformlar için tek stoktur.
+Stok araçları dönem ya da platform filtresi almaz; Hupiko stoğu tüm platformlar için tek stoktur.
 
 Satıcı yalnız stok girişi ya da sayım düzeltmesi istiyorsa (ör. "AB-1024'e 20 adet geldi", "sayımda 7 çıktı") turu çıkarmadan doğrudan "Stok girişi" adımına geç.
 

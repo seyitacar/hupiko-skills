@@ -5,7 +5,7 @@ description: İade analizi. Satıcı "En çok hangi ürünler iade ediliyor?", "
 
 # İade Analizi
 
-Satıcı platform söylemezse sonuç tüm platformların toplamıdır; söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY). İade oranı Hupiko'nun tek tanımıdır (dönemde satılan adetten iade edilen pay). İadeler yaklaşık 2 haftada netleşir: araç dönemin olgunlaşmadığını söylüyorsa oranın henüz düşük görünebileceğini belirt.
+Satıcı platform söylemezse sonuç tüm platformların toplamıdır; söylerse `platform` filtresini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY). İade oranı Hupiko'nun tek tanımıdır (dönemde satılan adetten iade edilen pay). İadeler yaklaşık 2 haftada netleşir: araç dönemin olgunlaşmadığını söylüyorsa oranın henüz düşük görünebileceğini belirt.
 
 Satıcı tek bir ürünü soruyorsa ("Mavi Kupa'nın iade oranı kaç") listeyi çıkarma: `products.performance` (ürün adı, barkod ya da stok kodu, dönem `30d`) ile o ürünün iade oranını, iade nedenlerini, mağaza ortalamasını ve platform kırılımını ver.
 

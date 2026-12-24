@@ -5,7 +5,7 @@ description: Kârı düşen ürünler ve fiyat güncelleme. Satıcı "Zarar etti
 
 # Kârı Düşen Ürünler
 
-Varsayılan dönem `30d`. Satıcı bir platform söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY); söylemezse tüm platformlar.
+Varsayılan dönem `30d`. Satıcı bir platform söylerse `platform` filtresini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY); söylemezse tüm platformlar.
 
 Satıcı yalnız bir ürünün fiyatını ya da indirimli fiyatını değiştirmek istiyorsa (ör. "AB-1024'nin fiyatını 249 TL yap", "şu üç ürüne indirim gir") listeyi çıkarmadan doğrudan "Fiyat güncelleme" adımına geç.
 

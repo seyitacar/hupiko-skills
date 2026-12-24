@@ -5,7 +5,7 @@ description: Satışı yükselen ve düşen ürünler. Satıcı "Hangi ürünler
 
 # Satışı Yükselen ve Düşen Ürünler
 
-Varsayılan dönem `7d`. Satıcı "bu ay" derse `month`, "son 30 gün" derse `30d` kullan. Satıcı bir platform söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY).
+Varsayılan dönem `7d`. Satıcı "bu ay" derse `month`, "son 30 gün" derse `30d` kullan. Satıcı bir platform söylerse `platform` filtresini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY).
 
 ## Adımlar
 
