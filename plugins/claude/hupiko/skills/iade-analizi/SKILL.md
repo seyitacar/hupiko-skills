@@ -5,7 +5,7 @@ description: İade analizi. Satıcı "En çok hangi ürünler iade ediliyor?", "
 
 # İade Analizi
 
-Satıcı platform söylemezse sonuç tüm platformların toplamıdır; söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA ya da WOOCOMMERCE). İade oranı Hupiko'nun tek tanımıdır (dönemde satılan adetten iade edilen pay). İadeler yaklaşık 2 haftada netleşir: araç dönemin olgunlaşmadığını söylüyorsa oranın henüz düşük görünebileceğini belirt.
+Satıcı platform söylemezse sonuç tüm platformların toplamıdır; söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY). İade oranı Hupiko'nun tek tanımıdır (dönemde satılan adetten iade edilen pay). İadeler yaklaşık 2 haftada netleşir: araç dönemin olgunlaşmadığını söylüyorsa oranın henüz düşük görünebileceğini belirt.
 
 Satıcı tek bir ürünü soruyorsa ("Mavi Kupa'nın iade oranı kaç") listeyi çıkarma: `products.performance` (ürün adı, barkod ya da stok kodu, dönem `30d`) ile o ürünün iade oranını, iade nedenlerini, mağaza ortalamasını ve platform kırılımını ver.
 
@@ -20,7 +20,7 @@ Satıcı tek bir ürünü soruyorsa ("Mavi Kupa'nın iade oranı kaç") listeyi 
 ## Çıktı
 
 1. **Özet**: son 30 günün iade oranı ve önceki döneme göre değişimi, en sık iade nedeni, en yüksek iade oranlı ürün ve 90 güne göre durumu.
-2. **Platformlar**: Trendyol, Hepsiburada ve WooCommerce için iade oranı (`returns.summary` platform satırları).
+2. **Platformlar**: Trendyol, Hepsiburada, WooCommerce ve Shopify için iade oranı (`returns.summary` platform satırları).
 3. **İade Oranı En Yüksek Ürünler** tablosu: Ürün, İade Adedi, Satış Adedi, Oran (30 gün), Oran (90 gün). Yalnız bir dönemde listede olan ürünün diğer sütunu "-".
 4. **Hem Çok Satan Hem Çok İade Edilen**: iki listede de olan ürünler; iade etkisi en büyük olanlar bunlardır.
 5. **İadesi Kârı Düşürenler**: iade listesinde olup kârı en düşük ürünler arasında da olanlar.
@@ -42,7 +42,7 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 
 - **Yalnız araçtan dönen sayı.** Tabloya ve özete yalnız Hupiko araçlarının döndürdüğü değerleri yaz. İki değerden senin türettiğin her sayının (fark, oran, toplam) yanına "(hesaplandı)" yaz. Araç bir değeri döndürmediyse onu tahmin etme, "Hupiko bu bilgiyi vermedi" de.
 - **Yetki.** Bir araç listende yoksa ya da yetki bilgisiyle döndüyse (ör. üyenin finansal verileri görme yetkisi yok: ciro, platform kırılımı, kâr, hakediş) o bölümü atla, tek satırla söyle ve kalan bölümlerle devam et.
-- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
+- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE, SHOPIFY (son ikisi satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası; yabancı para birimiyle gelen siparişte araç müşterinin ödediği özgün tutarı ve kuru ayrı sütunda verir, toplamlar yine Türk lirası. Ana para birimi Türk lirası olmayan mağazada (araç özetinde "Mağaza Para Birimi" alanı, fiyat sütun başlığında para birimi) o platformun fiyatı o para birimindedir: Türk lirası yazma, Türk lirası fiyatla toplama ya da kıyaslama, kurla çevirme. Satılan şeye "ürün" de.
 - **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.

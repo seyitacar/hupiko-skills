@@ -36,7 +36,7 @@ Stok aracı (`products.set_stock`) yalnız bağlantıda "Değişiklik yapsın" i
    - Hangisi olduğu belli değilse satıcıya sor.
 4. **Onay al.** Satıcı bu ürün için açıkça onaylamadan aracı çağırma. Birden çok ürün varsa her ürün ayrı onay ve ayrı çağrıdır.
 5. **Uygula.** `products.set_stock` (`code` stok kodu ya da barkod, `currentValue` şu anki Hupiko stoğu, `newValue` yeni adet; tam sayı, eksi olmaz).
-6. **Sonucu aktar.** `sonuc`, `onceki` → `yeni`, `gonderilecekPlatformlar` ve en sonda `panelAdresi` ("Hupiko'da aç"). Stok, Stok Gönder açık olan Trendyol, Hepsiburada ve WooCommerce listelemelerine Hupiko'nun gönderim kurallarıyla gider.
+6. **Sonucu aktar.** `sonuc`, `onceki` → `yeni`, `gonderilecekPlatformlar` ve en sonda `panelAdresi` ("Hupiko'da aç"). Stok, Stok Gönder açık olan Trendyol, Hepsiburada, WooCommerce ve Shopify listelemelerine Hupiko'nun gönderim kurallarıyla gider.
 
 ### Reddedilen değişiklik
 
@@ -58,7 +58,7 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 
 - **Yalnız araçtan dönen sayı.** Tabloya ve özete yalnız Hupiko araçlarının döndürdüğü değerleri yaz. İki değerden senin türettiğin her sayının (fark, oran, toplam) yanına "(hesaplandı)" yaz. Araç bir değeri döndürmediyse onu tahmin etme, "Hupiko bu bilgiyi vermedi" de.
 - **Yetki.** Bir araç listende yoksa ya da yetki bilgisiyle döndüyse (ör. üyenin finansal verileri görme yetkisi yok: ciro, platform kırılımı, kâr, hakediş) o bölümü atla, tek satırla söyle ve kalan bölümlerle devam et.
-- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
+- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE, SHOPIFY (son ikisi satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası; yabancı para birimiyle gelen siparişte araç müşterinin ödediği özgün tutarı ve kuru ayrı sütunda verir, toplamlar yine Türk lirası. Ana para birimi Türk lirası olmayan mağazada (araç özetinde "Mağaza Para Birimi" alanı, fiyat sütun başlığında para birimi) o platformun fiyatı o para birimindedir: Türk lirası yazma, Türk lirası fiyatla toplama ya da kıyaslama, kurla çevirme. Satılan şeye "ürün" de.
 - **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.

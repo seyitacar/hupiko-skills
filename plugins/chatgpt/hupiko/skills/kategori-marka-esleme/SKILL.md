@@ -12,7 +12,7 @@ Bu beceri ortak kurallardaki "hiçbir şey değiştirilmez" kuralının tek isti
 - **Önce aday, sonra onay.** Adayları tam yoluyla göster, satıcı hangisini seçtiğini söylemeden eşleme aracını çağırma. "Hepsini eşle" isteğinde de her eşleme ayrı onay ve ayrı çağrıdır.
 - **Yalnız boş eşleme.** Sohbetten yalnız eşlenmemiş ya da platformda kapanmış kategori, eşlenmemiş marka eşlenir. Var olan eşlemeyi değiştirmek ve eşleme kaldırmak panelde yapılır; araç yanıtındaki `panelAdresi` bağlantısını ver.
 - **Uyarıyı aktar.** Aday uyarısı varsa (ürünlerin başka bir ana kategoride listeli olması, daha genel kategori) onaydan önce söyle.
-- **Marka eşleme platformları.** Marka eşlemesi Trendyol ve WooCommerce'te yapılır. Hepsiburada'da marka eşlemesi yoktur, ürünün Hupiko marka adı gider; kategori eşlemesi Hepsiburada'da da yapılır.
+- **Marka eşleme platformları.** Marka eşlemesi Trendyol ve WooCommerce'te yapılır. Hepsiburada ve Shopify'da marka eşlemesi yoktur, ürünün Hupiko marka adı gider; kategori eşlemesi ikisinde de yapılır (Shopify'da kategorinin karşılığı mağazadaki elle oluşturulan koleksiyondur).
 
 ## Kategori
 
@@ -20,7 +20,7 @@ Bu beceri ortak kurallardaki "hiçbir şey değiştirilmez" kuralının tek isti
 2. `categories.mapping_candidates` (`categoryId` ya da `category`, isteğe bağlı `platform`): kategorinin platform başına durumu ve adaylar. Ürünlerin zaten listelendiği kategori adayı en güçlü sinyaldir. Uygun aday yoksa `platform` + `query` ile platform kategori ağacında ara.
 3. Satıcı adayı seçince `categories.mapping_candidates` (`channelCategoryId`): zorunlu özellikler ve geçerli değerleri. Zorunlu özellik varsa değerleri satıcıya sor; liste değerli özellikte listedeki değerlerden birini seçtir.
 4. `categories.set_mapping`: `categoryId`, `platform`, `channelCategoryId`, `currentMapping` (eşlenmemişse null, kapanmış eşlemede okumadaki `mevcutEslesme`), `attributes` (özellik numarası → değer). Satıcı özellikleri sonra gireceğini söylerse `attributesLater` true: eşleme Özellik Eksik olarak kaydolur ve panelde Yapılacaklar'da görünür.
-5. WooCommerce eşlemesinde ürünlerin sitedeki kategorisi otomatik değişmez; satıcı açıkça isterse `applyToProducts` true.
+5. WooCommerce ve Shopify eşlemesinde ürünlerin sitedeki kategorisi otomatik değişmez; satıcı açıkça isterse `applyToProducts` true.
 
 ## Marka
 
@@ -39,7 +39,7 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 
 - **Yalnız araçtan dönen sayı.** Tabloya ve özete yalnız Hupiko araçlarının döndürdüğü değerleri yaz. İki değerden senin türettiğin her sayının (fark, oran, toplam) yanına "(hesaplandı)" yaz. Araç bir değeri döndürmediyse onu tahmin etme, "Hupiko bu bilgiyi vermedi" de.
 - **Yetki.** Bir araç listende yoksa ya da yetki bilgisiyle döndüyse (ör. üyenin finansal verileri görme yetkisi yok: ciro, platform kırılımı, kâr, hakediş) o bölümü atla, tek satırla söyle ve kalan bölümlerle devam et.
-- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
+- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE, SHOPIFY (son ikisi satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası; yabancı para birimiyle gelen siparişte araç müşterinin ödediği özgün tutarı ve kuru ayrı sütunda verir, toplamlar yine Türk lirası. Ana para birimi Türk lirası olmayan mağazada (araç özetinde "Mağaza Para Birimi" alanı, fiyat sütun başlığında para birimi) o platformun fiyatı o para birimindedir: Türk lirası yazma, Türk lirası fiyatla toplama ya da kıyaslama, kurla çevirme. Satılan şeye "ürün" de.
 - **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.

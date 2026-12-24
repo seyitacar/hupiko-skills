@@ -5,7 +5,7 @@ description: Satışı yükselen ve düşen ürünler. Satıcı "Hangi ürünler
 
 # Satışı Yükselen ve Düşen Ürünler
 
-Varsayılan dönem `7d`. Satıcı "bu ay" derse `month`, "son 30 gün" derse `30d` kullan. Satıcı bir platform söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA ya da WOOCOMMERCE).
+Varsayılan dönem `7d`. Satıcı "bu ay" derse `month`, "son 30 gün" derse `30d` kullan. Satıcı bir platform söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY).
 
 ## Adımlar
 
@@ -27,7 +27,7 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 
 - **Yalnız araçtan dönen sayı.** Tabloya ve özete yalnız Hupiko araçlarının döndürdüğü değerleri yaz. İki değerden senin türettiğin her sayının (fark, oran, toplam) yanına "(hesaplandı)" yaz. Araç bir değeri döndürmediyse onu tahmin etme, "Hupiko bu bilgiyi vermedi" de.
 - **Yetki.** Bir araç listende yoksa ya da yetki bilgisiyle döndüyse (ör. üyenin finansal verileri görme yetkisi yok: ciro, platform kırılımı, kâr, hakediş) o bölümü atla, tek satırla söyle ve kalan bölümlerle devam et.
-- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
+- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE, SHOPIFY (son ikisi satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası; yabancı para birimiyle gelen siparişte araç müşterinin ödediği özgün tutarı ve kuru ayrı sütunda verir, toplamlar yine Türk lirası. Ana para birimi Türk lirası olmayan mağazada (araç özetinde "Mağaza Para Birimi" alanı, fiyat sütun başlığında para birimi) o platformun fiyatı o para birimindedir: Türk lirası yazma, Türk lirası fiyatla toplama ya da kıyaslama, kurla çevirme. Satılan şeye "ürün" de.
 - **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.

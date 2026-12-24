@@ -5,7 +5,7 @@ description: Kârı düşen ürünler ve fiyat güncelleme. Satıcı "Zarar etti
 
 # Kârı Düşen Ürünler
 
-Varsayılan dönem `30d`. Satıcı bir platform söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA ya da WOOCOMMERCE); söylemezse tüm platformlar.
+Varsayılan dönem `30d`. Satıcı bir platform söylerse `platform` süzgecini kullan (TRENDYOL, HEPSIBURADA, WOOCOMMERCE ya da SHOPIFY); söylemezse tüm platformlar.
 
 Satıcı yalnız bir ürünün fiyatını ya da indirimli fiyatını değiştirmek istiyorsa (ör. "AB-1024'nin fiyatını 249 TL yap", "şu üç ürüne indirim gir") listeyi çıkarmadan doğrudan "Fiyat güncelleme" adımına geç.
 
@@ -28,7 +28,7 @@ Tablodan sonra satıcıya fiyatını gözden geçirmek istediği ürün olup olm
 Fiyat araçları (`products.set_price`, `products.set_sale_price`) yalnız bağlantıda "Değişiklik yapsın" izni verilmişse ve üyenin fiyat düzenleme yetkisi varsa listede görünür. Listede yoksa öneriyi yine ver, değişikliğin Hupiko panelinden yapıldığını söyle ve `panelAdresi` bağlantısını ver.
 
 1. **Ürünü bul.** `products.find` (ad, barkod, stok kodu ya da tedarikçi kodu). Birden çok ürün çıkarsa hangisi olduğunu satıcıya sor; araçlar yalnız stok kodu ya da barkodla, tek ürün üzerinde çalışır.
-2. **Mevcut değeri oku ve göster.** `products.detail`: Hupiko fiyatı, maliyet (yetki varsa) ve Trendyol, Hepsiburada, WooCommerce'teki fiyat. Ürün Bilgisi'ndeki Hupiko fiyatı satış fiyatıdır: indirim varsa indirimli fiyat, yoksa normal fiyat.
+2. **Mevcut değeri oku ve göster.** `products.detail`: Hupiko fiyatı, maliyet (yetki varsa) ve Trendyol, Hepsiburada, WooCommerce ve Shopify'daki fiyat. Ürün Bilgisi'ndeki Hupiko fiyatı satış fiyatıdır: indirim varsa indirimli fiyat, yoksa normal fiyat.
 3. **Öner.** Her ürün için tek satır: ürün, stok kodu, değişecek alan (normal fiyat ya da indirimli fiyat), şu anki değer → yeni değer. Yeni değer satıcının verdiği sayıdır; satıcı oran ya da hedef marj söylediyse sen hesapla ve "(hesaplandı)" yaz. Maliyet biliniyorsa yeni fiyatın maliyetin altında kalıp kalmadığını söyle.
 4. **Onay al.** Satıcı bu ürün için açıkça onaylamadan aracı çağırma. Birden çok ürün varsa her ürün ayrı onay ve ayrı çağrıdır.
 5. **Uygula.**
@@ -57,7 +57,7 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 
 - **Yalnız araçtan dönen sayı.** Tabloya ve özete yalnız Hupiko araçlarının döndürdüğü değerleri yaz. İki değerden senin türettiğin her sayının (fark, oran, toplam) yanına "(hesaplandı)" yaz. Araç bir değeri döndürmediyse onu tahmin etme, "Hupiko bu bilgiyi vermedi" de.
 - **Yetki.** Bir araç listende yoksa ya da yetki bilgisiyle döndüyse (ör. üyenin finansal verileri görme yetkisi yok: ciro, platform kırılımı, kâr, hakediş) o bölümü atla, tek satırla söyle ve kalan bölümlerle devam et.
-- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
+- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE, SHOPIFY (son ikisi satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası; yabancı para birimiyle gelen siparişte araç müşterinin ödediği özgün tutarı ve kuru ayrı sütunda verir, toplamlar yine Türk lirası. Ana para birimi Türk lirası olmayan mağazada (araç özetinde "Mağaza Para Birimi" alanı, fiyat sütun başlığında para birimi) o platformun fiyatı o para birimindedir: Türk lirası yazma, Türk lirası fiyatla toplama ya da kıyaslama, kurla çevirme. Satılan şeye "ürün" de.
 - **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.

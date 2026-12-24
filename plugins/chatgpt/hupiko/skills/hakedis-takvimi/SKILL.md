@@ -1,17 +1,17 @@
 ---
 name: hakedis-takvimi
-description: Hakediş takvimi. Satıcı "Bu hafta ne kadar ödeme alacağım?", "Ödemem ne zaman yatacak?", "Geciken ödemem var mı?", "Hakedişlerim", "Platformlar ne kadar ödedi?" dediğinde kullan. Trendyol, Hepsiburada ve WooCommerce sanal POS için sıradaki ödeme günü ve tutarı, geciken ödeme ve son 30 günde ödenen tutarı tek tabloda verir.
+description: Hakediş takvimi. Satıcı "Bu hafta ne kadar ödeme alacağım?", "Ödemem ne zaman yatacak?", "Geciken ödemem var mı?", "Hakedişlerim", "Platformlar ne kadar ödedi?" dediğinde kullan. Trendyol, Hepsiburada ve kendi site (WooCommerce, Shopify) sanal POS ödemeleri için sıradaki ödeme günü ve tutarı, geciken ödeme ve son 30 günde ödenen tutarı tek tabloda verir.
 ---
 
 # Hakediş Takvimi
 
-Hakediş aracı her çağrıda tek platform ister. Satıcı platform söylemediyse üç platform için ayrı ayrı çağır: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesindeki sanal POS ödemeleri).
+Hakediş aracı her çağrıda tek platform ister. Satıcı platform söylemediyse üç kez çağır: TRENDYOL, HEPSIBURADA ve kendi sitenin sanal POS ödemeleri için WOOCOMMERCE. Satıcının sitesi yalnız Shopify ise üçüncü çağrıda SHOPIFY kullan. WOOCOMMERCE ve SHOPIFY aynı sanal POS ödemelerini döndürür; ikisini birden çağırıp toplama.
 
 ## Adımlar
 
 1. `payouts.schedule` (`platform` TRENDYOL).
 2. `payouts.schedule` (`platform` HEPSIBURADA).
-3. `payouts.schedule` (`platform` WOOCOMMERCE).
+3. `payouts.schedule` (`platform` WOOCOMMERCE; sitesi yalnız Shopify olan satıcıda SHOPIFY).
 4. `sales.revenue` (dönem `30d`): son 30 günün net cirosu, ödenen tutarla yan yana bilgi olarak.
 
 Bir platform bağlı değilse ya da veri dönmediyse o satıra "veri yok" yaz.
@@ -31,7 +31,7 @@ Bu kurallar Hupiko becerilerinin hepsinde geçerlidir.
 
 - **Yalnız araçtan dönen sayı.** Tabloya ve özete yalnız Hupiko araçlarının döndürdüğü değerleri yaz. İki değerden senin türettiğin her sayının (fark, oran, toplam) yanına "(hesaplandı)" yaz. Araç bir değeri döndürmediyse onu tahmin etme, "Hupiko bu bilgiyi vermedi" de.
 - **Yetki.** Bir araç listende yoksa ya da yetki bilgisiyle döndüyse (ör. üyenin finansal verileri görme yetkisi yok: ciro, platform kırılımı, kâr, hakediş) o bölümü atla, tek satırla söyle ve kalan bölümlerle devam et.
-- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (satıcının kendi sitesi).
+- **Dönem ve platform.** Satıcı dönem söylemediyse becerinin varsayılan dönemini kullan ve cevabın başında hangi dönem olduğunu yaz (araç yanıtındaki `donem` alanından). Platform söylenmediyse tüm platformlar birlikte değerlendirilir. Platform değerleri: TRENDYOL, HEPSIBURADA, WOOCOMMERCE, SHOPIFY (son ikisi satıcının kendi sitesi).
 - **Sayfalar.** Sayfalı araçta yanıttaki `sonrakiSayfa` doluysa gerektiği kadar sonraki sayfayı iste; en çok 3 sayfa.
 - **Biçim.** Cevap Türkçe. Önce 2-3 cümlelik özet, sonra tablo, en sonda araç yanıtındaki `panelAdresi` bağlantısı ("Hupiko'da aç"). Tutarlar Türk lirası; yabancı para birimiyle gelen siparişte araç müşterinin ödediği özgün tutarı ve kuru ayrı sütunda verir, toplamlar yine Türk lirası. Ana para birimi Türk lirası olmayan mağazada (araç özetinde "Mağaza Para Birimi" alanı, fiyat sütun başlığında para birimi) o platformun fiyatı o para birimindedir: Türk lirası yazma, Türk lirası fiyatla toplama ya da kıyaslama, kurla çevirme. Satılan şeye "ürün" de.
 - **Hiçbir şey değiştirilmez.** Bu beceriler yalnız okur. Satıcı sipariş ya da aşağıdaki istisnalar dışında bir değişiklik isterse "Bunu Hupiko panelinden yapabilirsiniz" de ve ilgili `panelAdresi` bağlantısını ver. Ürün adı, açıklaması ve özellikleri için `urun-bilgisi-duzenleme` becerisine geç.
