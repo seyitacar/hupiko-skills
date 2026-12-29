@@ -36,7 +36,7 @@ Satıcının Trendyol, Hepsiburada, WooCommerce ve Shopify (kendi sitesi) mağaz
 | Ürüne marka, barkod ya da Hupiko kategorisi atama | `platformda-listeleme` (eksik tamamlama adımı) |
 | Yanlış eşleşmiş listeleme, eşleşmeyi kaldırma, listelemeyi başka ürüne taşıma, iki ürünü birleştirme, eşleştirme önerisini onaylama / reddetme | Aşağıdaki "Eşleşme düzeltme" adımı |
 
-Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, açıklama, satış ve indirimli fiyat, stok, maliyet ve desinin kaynağı, ağırlık, GTİP, menşe, tedarikçi, tedarikçi kodu ve tedarik süresi, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
+Tek bir ürünü soruyorsa önce `products.find` ile ürünü bul (ad, barkod, stok kodu ya da tedarikçi kodu); ürünün tüm bilgisi (kodlar, açıklama, satış ve indirimli fiyat, stok, maliyet ve desinin kaynağı, ağırlık, GTİP, ABD gümrük kodu, menşe, tedarikçi, tedarikçi kodu ve tedarik süresi, görseller, kategori, özellikler, her platformdaki fiyat / stok / durum ve müşterinin gördüğü ürün sayfası linki) isteniyorsa `products.detail`, sonra gerekirse ilgili beceriye geç.
 
 ## Genel durum özeti
 
