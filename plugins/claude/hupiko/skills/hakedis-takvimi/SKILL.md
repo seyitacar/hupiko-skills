@@ -1,20 +1,21 @@
 ---
 name: hakedis-takvimi
-description: Hakediş takvimi. Satıcı "Bu hafta ne kadar ödeme alacağım?", "Ödemem ne zaman yatacak?", "Geciken ödemem var mı?", "Hakedişlerim", "Platformlar ne kadar ödedi?" dediğinde kullan. Trendyol, Hepsiburada ve kendi site (WooCommerce, Shopify) sanal POS ödemeleri için sıradaki ödeme günü ve tutarı, geciken ödeme ve son 30 günde ödenen tutarı tek tabloda verir.
+description: Hakediş takvimi. Satıcı "Bu hafta ne kadar ödeme alacağım?", "Ödemem ne zaman yatacak?", "Geciken ödemem var mı?", "Hakedişlerim", "Platformlar ne kadar ödedi?" dediğinde kullan. Trendyol, Hepsiburada, sanal POS (WooCommerce) ve Shopify Payments ödemeleri için sıradaki ödeme günü ve tutarı, geciken ödeme ve son 30 günde ödenen tutarı tek tabloda verir.
 ---
 
 # Hakediş Takvimi
 
-Hakediş aracı her çağrıda tek platform ister. Satıcı platform söylemediyse üç kez çağır: TRENDYOL, HEPSIBURADA ve kendi sitenin sanal POS ödemeleri için WOOCOMMERCE. Satıcının sitesi yalnız Shopify ise üçüncü çağrıda SHOPIFY kullan. WOOCOMMERCE ve SHOPIFY aynı sanal POS ödemelerini döndürür; ikisini birden çağırıp toplama.
+Hakediş aracı her çağrıda tek platform ister. Satıcı platform söylemediyse bağlı her platform için ayrı çağır: TRENDYOL, HEPSIBURADA, WOOCOMMERCE (sanal POS) ve SHOPIFY (Shopify Payments). Shopify Payments kullanmayan mağazada SHOPIFY yanıtı da sanal POS ödemeleridir (`panelAdresi` POS Hakediş'i gösterir); o durumda WOOCOMMERCE ile ikisini birden toplama.
 
 ## Adımlar
 
 1. `payouts.schedule` (`platform` TRENDYOL).
 2. `payouts.schedule` (`platform` HEPSIBURADA).
-3. `payouts.schedule` (`platform` WOOCOMMERCE; sitesi yalnız Shopify olan satıcıda SHOPIFY).
-4. `sales.revenue` (dönem `30d`): son 30 günün net cirosu, ödenen tutarla yan yana bilgi olarak.
+3. `payouts.schedule` (`platform` WOOCOMMERCE).
+4. `payouts.schedule` (`platform` SHOPIFY).
+5. `sales.revenue` (dönem `30d`): son 30 günün net cirosu, ödenen tutarla yan yana bilgi olarak.
 
-Bir platform bağlı değilse ya da veri dönmediyse o satıra "veri yok" yaz.
+Bir platform bağlı değilse ya da veri dönmediyse o satıra "veri yok" yaz. Shopify yanıtı ödeme izninin eksik olduğunu söylüyorsa o satıra bunu yaz; satıcı ödeme gününe ve tutarına Shopify panelinden bakar. Shopify Payments tutarı TL dışında olabilir: tutarı kendi para biriminde yaz, TL toplamına katma.
 
 ## Çıktı
 

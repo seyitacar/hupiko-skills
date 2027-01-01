@@ -17,7 +17,7 @@ Varsayılan dönem `last-month` (geçen ay). Satıcı "bu ay" derse `month` kull
 6. `sales.top_products` (dönem, `metric` revenue, `limit` 10): ciroya göre ilk 10 ürün.
 7. `returns.top_products` (dönem): iade oranı en yüksek ürünler.
 8. `profit.worst_products` (dönem, `limit` 10): kârı en düşük 10 ürün ve maliyeti girilmemiş ürün sayısı.
-9. `payouts.schedule`: `platform` TRENDYOL, HEPSIBURADA ve WOOCOMMERCE ile ayrı ayrı çağır (satıcının sitesi yalnız Shopify ise WOOCOMMERCE yerine SHOPIFY; ikisi aynı sanal POS ödemelerini döndürür, toplama).
+9. `payouts.schedule`: `platform` TRENDYOL, HEPSIBURADA, WOOCOMMERCE ve SHOPIFY ile bağlı platformlar için ayrı ayrı çağır (Shopify Payments kullanmayan mağazada SHOPIFY de sanal POS ödemelerini döndürür, WOOCOMMERCE ile toplama; TL dışındaki Shopify Payments tutarını TL toplamına katma).
 
 ## Çıktı
 
@@ -28,7 +28,7 @@ Varsayılan dönem `last-month` (geçen ay). Satıcı "bu ay" derse `month` kull
 5. **Ciroya Göre İlk 10 Ürün** tablosu.
 6. **İadesi Öne Çıkan Ürünler**: ilk 3 ürün.
 7. **Kârı En Düşük 10 Ürün** tablosu: Ürün, Net Kâr, Marj, Ciro. Maliyeti girilmemiş ürün sayısı sıfırdan büyükse tablonun altına "Maliyeti girilmemiş N ürün kâr hesabına girmedi" notu.
-8. **Hakediş Durumu** tablosu: Platform, Sıradaki Ödeme Günü, Tutar, Geciken, Son 30 Günde Ödenen. Kendi site satırı (WooCommerce, Shopify) satıcının sanal POS ödemeleridir.
+8. **Hakediş Durumu** tablosu: Platform, Sıradaki Ödeme Günü, Tutar, Geciken, Son 30 Günde Ödenen. WooCommerce satırı satıcının sanal POS ödemeleri, Shopify satırı Shopify Payments ödemeleridir.
 9. **Kapanış Notları**: en çok 3 madde.
 
 ## Ortak Kurallar
